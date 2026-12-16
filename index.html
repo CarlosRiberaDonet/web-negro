@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elegance Auto · Coches de ocasión con garantía de 12 meses (maqueta)</title>
+  <meta name="description" content="Elegance Auto · Compra • Venta. Maqueta de demostración: compraventa ficticia de coches de segunda mano y ocasión con garantía de 12 meses, 21 días de prueba y revisión de 150 puntos.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0D0E10">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-raiz="">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="aviso-maqueta" role="note">Maqueta de demostración – contenido y datos ficticios</div>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="cabecera__logo" href="index.html" aria-label="Elegance Auto · Inicio">
+        <img class="cabecera__emblema" src="assets/img/logo-emblema.png" alt="" width="560" height="107">
+        <span class="cabecera__nombre">Elegance Auto<small>Compra • Venta</small></span>
+      </a>
+      <nav class="cabecera__nav" id="menu-principal" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="vender.html">Vende tu coche</a></li>
+          <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="cabecera__acciones">
+        <a class="btn btn--oro btn--pequeno cabecera__cta" href="vender.html">Vende tu coche</a>
+        <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+          <span class="cabecera__menu-barras" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- 1 · Hero con foto real y buscador rápido -->
+    <section class="hero" aria-labelledby="titulo-principal">
+      <img class="hero__fondo" src="assets/img/coches/hero.jpg" alt="Audi RS5 negro en movimiento por una carretera urbana" width="1600" height="900">
+      <div class="contenedor hero__interior">
+        <div class="hero__texto">
+          <p class="antetitulo">Compraventa de vehículos de ocasión · Madrid</p>
+          <h1 id="titulo-principal">El coche que buscas,<em>con la garantía que merece.</em></h1>
+          <p class="hero__entrada">Seleccionamos, revisamos y documentamos cada vehículo antes de ponerlo a la venta. Precio cerrado, garantía de 12 meses y 21 días de prueba.</p>
+          <div class="hero__acciones">
+            <a class="btn btn--oro" href="catalogo.html">Ver catálogo <span class="flecha" aria-hidden="true">→</span></a>
+            <a class="btn btn--contorno" href="#sobre-nosotros">Conócenos</a>
+          </div>
+        </div>
+
+        <div class="buscador">
+          <p class="buscador__titulo">Encuentra tu próximo coche</p>
+          <form class="buscador__form" id="buscador-rapido" action="catalogo.html" method="get" aria-label="Buscador rápido de vehículos">
+            <div class="campo">
+              <label for="b-marca">Marca</label>
+              <select class="input" id="b-marca" name="marca">
+                <option value="">Todas las marcas</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="b-tipo">Tipo</label>
+              <select class="input" id="b-tipo" name="tipo">
+                <option value="">Todos los tipos</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="b-precioMax">Precio máximo</label>
+              <select class="input" id="b-precioMax" name="precioMax">
+                <option value="">Sin límite</option>
+                <option value="15000">Hasta 15.000 €</option>
+                <option value="20000">Hasta 20.000 €</option>
+                <option value="30000">Hasta 30.000 €</option>
+                <option value="45000">Hasta 45.000 €</option>
+                <option value="60000">Hasta 60.000 €</option>
+              </select>
+            </div>
+            <div class="buscador__enviar">
+              <button class="btn btn--oro btn--bloque" type="submit">Buscar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Destacados -->
+    <section class="seccion" aria-labelledby="titulo-destacados">
+      <div class="contenedor">
+        <div class="seccion__cabeza seccion__cabeza--fila">
+          <div>
+            <p class="antetitulo">Selección de la semana</p>
+            <h2 id="titulo-destacados">Vehículos destacados</h2>
+            <p class="seccion__entrada">Seis coches elegidos por estado, historial y equipamiento. Todos con garantía de 12 meses y documentación lista para transferir.</p>
+          </div>
+          <a class="btn btn--contorno" href="catalogo.html">Ver todo el stock <span class="flecha" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="rejilla-fichas" id="destacados"></ul>
+      </div>
+    </section>
+
+    <!-- 3 · Por qué elegirnos -->
+    <section class="seccion seccion--alt" aria-labelledby="titulo-ventajas">
+      <div class="contenedor">
+        <div class="seccion__cabeza">
+          <p class="antetitulo">Por qué elegirnos</p>
+          <h2 id="titulo-ventajas">Cuatro compromisos concretos</h2>
+        </div>
+        <div class="ventajas">
+          <article class="ventaja">
+            <span class="ventaja__numero" aria-hidden="true">01</span>
+            <h3>Garantía de 12 meses</h3>
+            <p>Cobertura de motor, cambio, embrague, transmisión y sistemas eléctricos. Sin franquicia oculta en la letra pequeña.</p>
+          </article>
+          <article class="ventaja">
+            <span class="ventaja__numero" aria-hidden="true">02</span>
+            <h3>Revisión de 150 puntos</h3>
+            <p>Mecánica, carrocería, electrónica y seguridad comprobadas antes de la entrega, con informe por escrito.</p>
+          </article>
+          <article class="ventaja">
+            <span class="ventaja__numero" aria-hidden="true">03</span>
+            <h3>21 días de prueba</h3>
+            <p>Si el coche no encaja, lo devuelves o lo cambiamos. Solo pedimos avisarte con 72 horas de antelación.</p>
+          </article>
+          <article class="ventaja">
+            <span class="ventaja__numero" aria-hidden="true">04</span>
+            <h3>Historial a la vista</h3>
+            <p>Informe de la DGT, facturas de mantenimiento y kilometraje acreditado antes de que los pidas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Sobre nosotros -->
+    <section class="seccion" id="sobre-nosotros" aria-labelledby="titulo-sobre" tabindex="-1">
+      <div class="contenedor">
+        <div class="sobre">
+          <div class="sobre__texto">
+            <p class="antetitulo">Sobre nosotros</p>
+            <h2 id="titulo-sobre">Doce años comprando y vendiendo con criterio</h2>
+            <p>Elegance Auto nace en <strong>2014</strong> en el Polígono Los Olivos de Madrid con una idea sencilla: que comprar un coche de segunda mano sea tan tranquilo como comprar uno nuevo.</p>
+            <p>Somos un equipo de <strong>nueve personas</strong> entre taller, administración y venta. No trabajamos con vehículos sin historial ni con reparaciones sin justificar: si un coche no pasa nuestra revisión, no entra en stock.</p>
+            <p>Cada entrega incluye garantía de 12 meses, transferencia gestionada y una revisión completa antes de las llaves.</p>
+            <div class="hero__acciones">
+              <a class="btn btn--contorno" href="#contacto">Habla con nosotros</a>
+            </div>
+          </div>
+          <dl class="cifras">
+            <div class="cifra">
+              <dt>12</dt>
+              <dd>Años de experiencia</dd>
+            </div>
+            <div class="cifra">
+              <dt>1.200+</dt>
+              <dd>Vehículos entregados</dd>
+            </div>
+            <div class="cifra">
+              <dt>150</dt>
+              <dd>Puntos de revisión</dd>
+            </div>
+            <div class="cifra">
+              <dt>4,8/5</dt>
+              <dd>Valoración media</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Contacto -->
+    <section class="seccion seccion--alt" id="contacto" aria-labelledby="titulo-contacto" tabindex="-1">
+      <div class="contenedor">
+        <div class="seccion__cabeza">
+          <p class="antetitulo">Contacto</p>
+          <h2 id="titulo-contacto">Cuéntanos qué coche buscas</h2>
+          <p class="seccion__entrada">Respondemos en un máximo de 24 horas laborables. También puedes llamarnos o visitarnos sin cita.</p>
+        </div>
+
+        <div class="contacto">
+          <div class="panel">
+            <form class="formulario" id="form-contacto" novalidate>
+              <p class="resumen-errores" role="alert" aria-live="polite"></p>
+              <div class="formulario__rejilla formulario__rejilla--dos">
+                <div class="campo" data-campo="nombre">
+                  <label for="c-nombre">Nombre</label>
+                  <input class="input" id="c-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" aria-describedby="err-nombre">
+                  <p class="campo__error" id="err-nombre"></p>
+                </div>
+                <div class="campo" data-campo="email">
+                  <label for="c-email">Correo electrónico</label>
+                  <input class="input" id="c-email" name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" aria-describedby="err-email">
+                  <p class="campo__error" id="err-email"></p>
+                </div>
+                <div class="campo" data-campo="telefono">
+                  <label for="c-telefono">Teléfono <span class="campo__opcional">(opcional)</span></label>
+                  <input class="input" id="c-telefono" name="telefono" type="tel" autocomplete="tel" placeholder="600 123 456" aria-describedby="err-telefono">
+                  <p class="campo__error" id="err-telefono"></p>
+                </div>
+                <div class="campo" data-campo="motivo">
+                  <label for="c-motivo">Motivo de la consulta</label>
+                  <select class="input" id="c-motivo" name="motivo" aria-describedby="err-motivo">
+                    <option value="">Selecciona una opción</option>
+                    <option value="Comprar un vehículo">Comprar un vehículo</option>
+                    <option value="Vender mi coche">Vender mi coche</option>
+                    <option value="Tasación de mi coche">Tasación de mi coche</option>
+                    <option value="Información general">Información general</option>
+                  </select>
+                  <p class="campo__error" id="err-motivo"></p>
+                </div>
+              </div>
+              <div class="campo" data-campo="mensaje">
+                <label for="c-mensaje">Mensaje</label>
+                <textarea class="input" id="c-mensaje" name="mensaje" placeholder="Cuéntanos qué buscas, tu presupuesto o el coche que quieres tasar." aria-describedby="err-mensaje"></textarea>
+                <p class="campo__error" id="err-mensaje"></p>
+              </div>
+              <div class="campo" data-campo="privacidad">
+                <label class="casilla" for="c-privacidad">
+                  <input id="c-privacidad" name="privacidad" type="checkbox" aria-describedby="err-privacidad">
+                  <span>He leído y acepto la <a href="legal/privacidad.html">política de privacidad</a> y el tratamiento de mis datos para responder a esta consulta.</span>
+                </label>
+                <p class="campo__error" id="err-privacidad"></p>
+              </div>
+              <div class="formulario__pie">
+                <button class="btn btn--oro" type="submit">Enviar consulta</button>
+                <p class="formulario__nota">Formulario de maqueta: el envío es solo en el navegador.</p>
+              </div>
+            </form>
+
+            <div class="exito" id="exito-contacto" hidden tabindex="-1">
+              <p class="exito__marca">Consulta registrada</p>
+              <h3>Gracias por escribirnos</h3>
+              <p id="exito-contacto-resumen"></p>
+              <button class="btn btn--contorno" type="button" id="btn-otro-mensaje">Enviar otra consulta</button>
+            </div>
+          </div>
+
+          <div class="contacto__datos">
+            <div class="panel">
+              <div class="dato-contacto">
+                <span class="dato-contacto__icono" aria-hidden="true">◎</span>
+                <div>
+                  <h3>Dónde estamos</h3>
+                  <address>Avenida de la Industria, 48<br>28021 Madrid · Polígono Los Olivos</address>
+                </div>
+              </div>
+              <div class="dato-contacto" style="margin-top:22px">
+                <span class="dato-contacto__icono" aria-hidden="true">☎</span>
+                <div>
+                  <h3>Llámanos</h3>
+                  <p><a href="tel:+34910000000">910 000 000</a><br><a href="mailto:hola@eleganceauto.example">hola@eleganceauto.example</a></p>
+                </div>
+              </div>
+              <div class="dato-contacto" style="margin-top:22px">
+                <span class="dato-contacto__icono" aria-hidden="true">◷</span>
+                <div>
+                  <h3>Horario</h3>
+                  <dl class="horario">
+                    <div><dt>Lunes a viernes</dt><dd>9:30 – 13:30 y 16:00 – 19:30</dd></div>
+                    <div><dt>Sábados</dt><dd>10:00 – 14:00</dd></div>
+                    <div><dt>Domingos y festivos</dt><dd>Cerrado</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            <figure class="mapa-marco">
+              <img src="assets/img/mapa.svg" alt="Mapa estático esquemático: Elegance Auto en la Avenida de la Industria, 48, Polígono Los Olivos, Madrid" width="640" height="400" loading="lazy">
+              <figcaption>Mapa estático orientativo · Avenida de la Industria, 48, Madrid</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div class="pie__marca">
+          <img src="assets/img/logo-lockup.png" alt="Elegance Auto · Compra • Venta" width="760" height="330" loading="lazy">
+          <p>Compraventa de vehículos de ocasión seleccionados, con garantía de 12 meses y trato directo. Madrid.</p>
+        </div>
+        <div>
+          <h2>Secciones</h2>
+          <ul class="pie__lista">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="vender.html">Vende tu coche</a></li>
+            <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul class="pie__lista">
+            <li><a href="legal/aviso-legal.html">Aviso legal</a></li>
+            <li><a href="legal/privacidad.html">Política de privacidad</a></li>
+            <li><a href="legal/cookies.html">Política de cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie__base">
+        <p>© <span data-anio>2026</span> Elegance Auto · Compra • Venta</p>
+        <p class="pie__aviso"><strong>Maqueta de demostración</strong> – contenido y datos ficticios</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/logica.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

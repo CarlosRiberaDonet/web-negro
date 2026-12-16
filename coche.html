@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha de vehículo · Elegance Auto (maqueta)</title>
+  <meta name="description" content="Ficha detallada de un vehículo de ocasión de Elegance Auto: galería, precio, equipamiento, garantía y vehículos similares. Maqueta de demostración.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0D0E10">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-raiz="">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="aviso-maqueta" role="note">Maqueta de demostración – contenido y datos ficticios</div>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="cabecera__logo" href="index.html" aria-label="Elegance Auto · Inicio">
+        <img class="cabecera__emblema" src="assets/img/logo-emblema.png" alt="" width="560" height="107">
+        <span class="cabecera__nombre">Elegance Auto<small>Compra • Venta</small></span>
+      </a>
+      <nav class="cabecera__nav" id="menu-principal" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+          <li><a href="vender.html">Vende tu coche</a></li>
+          <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="cabecera__acciones">
+        <a class="btn btn--oro btn--pequeno cabecera__cta" href="vender.html">Vende tu coche</a>
+        <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+          <span class="cabecera__menu-barras" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="coche" aria-label="Ficha del vehículo">
+      <div class="contenedor" id="pagina-coche">
+        <nav aria-label="Migas de pan">
+          <ol class="migas">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li id="miga-vehiculo">Vehículo</li>
+          </ol>
+        </nav>
+
+        <div id="coche-contenido">
+          <div class="coche__cabecera">
+            <h1 id="coche-titulo">Cargando vehículo…</h1>
+            <p class="coche__sub" id="coche-sub"></p>
+          </div>
+
+          <div class="coche__rejilla">
+            <div>
+              <figure class="galeria">
+                <div class="galeria__principal">
+                  <img id="galeria-principal" src="assets/img/coches/mv-001.jpg" alt="Foto del vehículo" width="1120" height="700">
+                  <figcaption class="galeria__pie" id="galeria-pie">Vista principal</figcaption>
+                </div>
+                <ul class="galeria__miniaturas" id="galeria-miniaturas" aria-label="Vistas del vehículo"></ul>
+              </figure>
+
+              <div class="bloque">
+                <p class="bloque__titulo">Descripción</p>
+                <p id="coche-descripcion"></p>
+              </div>
+
+              <div class="bloque">
+                <p class="bloque__titulo">Datos clave</p>
+                <dl class="datos-clave" id="datos-clave"></dl>
+              </div>
+
+              <div class="bloque">
+                <p class="bloque__titulo">Equipamiento</p>
+                <ul class="equipamiento" id="equipamiento"></ul>
+              </div>
+
+              <div class="bloque">
+                <div class="garantia-caja">
+                  <div>
+                    <p class="bloque__titulo" style="margin-bottom:8px">Garantía</p>
+                    <strong><span id="garantia-meses">12</span> meses de garantía incluidos</strong>
+                    <p>Cobertura mecánica completa, 21 días de prueba y transferencia gestionada sin coste adicional. Revisión de 150 puntos entregada por escrito.</p>
+                  </div>
+                  <a class="btn btn--contorno btn--pequeno" href="index.html#contacto">Consultar condiciones</a>
+                </div>
+              </div>
+            </div>
+
+            <aside class="compra" aria-label="Precio y contacto">
+              <p class="compra__precio-etiqueta">Precio cerrado</p>
+              <p class="compra__precio" id="compra-precio">—</p>
+              <p class="compra__nota">IVA incluido. Sin comisiones ocultas. Financiación a medida disponible en tienda.</p>
+              <div class="compra__acciones">
+                <a class="btn btn--oro btn--bloque" href="index.html?vehiculo=mv-001#contacto" data-cta-contacto>Solicitar información</a>
+                <a class="btn btn--contorno btn--bloque" href="tel:+34910000000">Llamar 910 000 000</a>
+              </div>
+              <ul class="compra__lista">
+                <li>Garantía de 12 meses incluida</li>
+                <li>21 días de prueba y devolución</li>
+                <li>Transferencia y gestión incluidas</li>
+                <li>Historial DGT y facturas a la vista</li>
+              </ul>
+            </aside>
+          </div>
+
+          <div class="bloque" aria-labelledby="titulo-similares">
+            <p class="antetitulo">También te puede interesar</p>
+            <h2 id="titulo-similares" class="bloque__titulo" style="font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:.05em">Vehículos similares</h2>
+            <ul class="rejilla-fichas" id="lista-relacionados"></ul>
+          </div>
+        </div>
+
+        <div class="estado-vacio" id="coche-no-encontrado" hidden>
+          <h2 id="titulo-no-encontrado">Vehículo no disponible</h2>
+          <p>El vehículo que buscas no está en nuestro stock o el enlace ya no es válido. Echa un vistazo al catálogo completo.</p>
+          <a class="btn btn--oro" href="catalogo.html">Ver catálogo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div class="pie__marca">
+          <img src="assets/img/logo-lockup.png" alt="Elegance Auto · Compra • Venta" width="760" height="330" loading="lazy">
+          <p>Compraventa de vehículos de ocasión seleccionados, con garantía de 12 meses y trato directo. Madrid.</p>
+        </div>
+        <div>
+          <h2>Secciones</h2>
+          <ul class="pie__lista">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="vender.html">Vende tu coche</a></li>
+            <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul class="pie__lista">
+            <li><a href="legal/aviso-legal.html">Aviso legal</a></li>
+            <li><a href="legal/privacidad.html">Política de privacidad</a></li>
+            <li><a href="legal/cookies.html">Política de cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie__base">
+        <p>© <span data-anio>2026</span> Elegance Auto · Compra • Venta</p>
+        <p class="pie__aviso"><strong>Maqueta de demostración</strong> – contenido y datos ficticios</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/logica.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

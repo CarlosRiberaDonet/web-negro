@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de vehículos · Elegance Auto (maqueta)</title>
+  <meta name="description" content="Catálogo de vehículos de ocasión de Elegance Auto: filtra por marca, tipo, combustible, cambio y precio. Maqueta de demostración con datos ficticios.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0D0E10">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-raiz="">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="aviso-maqueta" role="note">Maqueta de demostración – contenido y datos ficticios</div>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="cabecera__logo" href="index.html" aria-label="Elegance Auto · Inicio">
+        <img class="cabecera__emblema" src="assets/img/logo-emblema.png" alt="" width="560" height="107">
+        <span class="cabecera__nombre">Elegance Auto<small>Compra • Venta</small></span>
+      </a>
+      <nav class="cabecera__nav" id="menu-principal" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+          <li><a href="vender.html">Vende tu coche</a></li>
+          <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="cabecera__acciones">
+        <a class="btn btn--oro btn--pequeno cabecera__cta" href="vender.html">Vende tu coche</a>
+        <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+          <span class="cabecera__menu-barras" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="pagina-cabecera" aria-labelledby="titulo-catalogo">
+      <div class="contenedor">
+        <nav aria-label="Migas de pan">
+          <ol class="migas">
+            <li><a href="index.html">Inicio</a></li>
+            <li aria-current="page">Catálogo</li>
+          </ol>
+        </nav>
+        <h1 id="titulo-catalogo">Catálogo de vehículos</h1>
+        <p>Doce coches en stock, revisados en 150 puntos y con garantía de 12 meses. Filtra por lo que te importa y comparte la búsqueda con la URL.</p>
+      </div>
+    </section>
+
+    <section class="catalogo" aria-label="Listado de vehículos">
+      <div class="contenedor" id="pagina-catalogo">
+        <div class="catalogo__rejilla">
+          <aside class="filtros" aria-label="Filtros del catálogo">
+            <button class="filtros__boton" id="btn-filtros" type="button" aria-expanded="false" aria-controls="panel-filtros">
+              Filtrar vehículos <span id="filtros-resumen">Mostrar</span>
+            </button>
+            <div class="filtros__panel" id="panel-filtros">
+              <form class="filtros__campos" id="form-filtros" action="catalogo.html" method="get">
+                <p class="filtros__titulo">Filtros</p>
+                <div class="campo">
+                  <label for="f-marca">Marca</label>
+                  <select class="input" id="f-marca" name="marca">
+                    <option value="">Todas las marcas</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="f-tipo">Tipo</label>
+                  <select class="input" id="f-tipo" name="tipo">
+                    <option value="">Todos los tipos</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="f-combustible">Combustible</label>
+                  <select class="input" id="f-combustible" name="combustible">
+                    <option value="">Todos</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="f-cambio">Cambio</label>
+                  <select class="input" id="f-cambio" name="cambio">
+                    <option value="">Todos</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="f-precio">Precio máximo</label>
+                  <select class="input" id="f-precio" name="precioMax">
+                    <option value="">Sin límite</option>
+                    <option value="15000">Hasta 15.000 €</option>
+                    <option value="20000">Hasta 20.000 €</option>
+                    <option value="30000">Hasta 30.000 €</option>
+                    <option value="40000">Hasta 40.000 €</option>
+                    <option value="50000">Hasta 50.000 €</option>
+                    <option value="60000">Hasta 60.000 €</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="f-q">Buscar texto</label>
+                  <input class="input" id="f-q" name="q" type="search" placeholder="Modelo, versión, color…">
+                </div>
+                <div class="filtros__acciones">
+                  <button class="btn btn--oro btn--pequeno" type="submit">Aplicar</button>
+                  <button class="btn btn--fantasma btn--pequeno" type="button" data-accion="limpiar">Limpiar</button>
+                </div>
+              </form>
+            </div>
+          </aside>
+
+          <div>
+            <div class="catalogo__cabecera">
+              <p class="contador" id="contador-resultados" role="status" aria-live="polite"></p>
+              <div class="campo" style="min-width:210px">
+                <label for="f-orden">Ordenar por</label>
+                <select class="input" id="f-orden" name="orden">
+                  <option value="relevancia">Relevancia</option>
+                  <option value="precio-asc">Precio: menor a mayor</option>
+                  <option value="precio-desc">Precio: mayor a menor</option>
+                  <option value="anio-desc">Año: más reciente</option>
+                  <option value="km-asc">Kilómetros: menos a más</option>
+                </select>
+              </div>
+            </div>
+
+            <ul class="rejilla-fichas" id="lista-catalogo"></ul>
+
+            <div class="estado-vacio" id="estado-vacio" hidden>
+              <h2>No hay vehículos con esos filtros</h2>
+              <p>Prueba a ampliar el precio máximo o a quitar algún filtro. También puedes contarnos qué buscas y lo localizamos por ti.</p>
+              <button class="btn btn--oro" type="button" data-accion="limpiar">Ver todo el stock</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div class="pie__marca">
+          <img src="assets/img/logo-lockup.png" alt="Elegance Auto · Compra • Venta" width="760" height="330" loading="lazy">
+          <p>Compraventa de vehículos de ocasión seleccionados, con garantía de 12 meses y trato directo. Madrid.</p>
+        </div>
+        <div>
+          <h2>Secciones</h2>
+          <ul class="pie__lista">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="vender.html">Vende tu coche</a></li>
+            <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul class="pie__lista">
+            <li><a href="legal/aviso-legal.html">Aviso legal</a></li>
+            <li><a href="legal/privacidad.html">Política de privacidad</a></li>
+            <li><a href="legal/cookies.html">Política de cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie__base">
+        <p>© <span data-anio>2026</span> Elegance Auto · Compra • Venta</p>
+        <p class="pie__aviso"><strong>Maqueta de demostración</strong> – contenido y datos ficticios</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/logica.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

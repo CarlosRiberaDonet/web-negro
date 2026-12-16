@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vende tu coche · Tasación gratuita · Elegance Auto (maqueta)</title>
+  <meta name="description" content="Vende tu coche con Elegance Auto: tasación gratuita, compra al contado y gestión de todos los trámites. Maqueta de demostración con datos ficticios.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0D0E10">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-raiz="">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="aviso-maqueta" role="note">Maqueta de demostración – contenido y datos ficticios</div>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="cabecera__logo" href="index.html" aria-label="Elegance Auto · Inicio">
+        <img class="cabecera__emblema" src="assets/img/logo-emblema.png" alt="" width="560" height="107">
+        <span class="cabecera__nombre">Elegance Auto<small>Compra • Venta</small></span>
+      </a>
+      <nav class="cabecera__nav" id="menu-principal" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="vender.html" aria-current="page">Vende tu coche</a></li>
+          <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="cabecera__acciones">
+        <a class="btn btn--oro btn--pequeno cabecera__cta" href="#form-tasacion">Tasar mi coche</a>
+        <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+          <span class="cabecera__menu-barras" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="pagina-cabecera" aria-labelledby="titulo-vender">
+      <div class="contenedor">
+        <nav aria-label="Migas de pan">
+          <ol class="migas">
+            <li><a href="index.html">Inicio</a></li>
+            <li aria-current="page">Vende tu coche</li>
+          </ol>
+        </nav>
+        <h1 id="titulo-vender">Vende tu coche sin complicaciones</h1>
+        <p>Tasación gratuita y sin compromiso. Nos ocupamos de la transferencia, la baja o el cambio de titularidad y te pagamos por transferencia el mismo día de la entrega.</p>
+      </div>
+    </section>
+
+    <section class="vender" aria-label="Formulario de tasación">
+      <div class="contenedor">
+        <div class="vender__rejilla">
+          <div class="panel">
+            <form class="formulario" id="form-tasacion" novalidate>
+              <p class="resumen-errores" role="alert" aria-live="polite"></p>
+
+              <div class="formulario__rejilla formulario__rejilla--dos">
+                <div class="campo" data-campo="marca">
+                  <label for="t-marca">Marca</label>
+                  <input class="input" id="t-marca" name="marca" type="text" autocomplete="off" placeholder="Ej.: SEAT" aria-describedby="err-marca">
+                  <p class="campo__error" id="err-marca"></p>
+                </div>
+                <div class="campo" data-campo="modelo">
+                  <label for="t-modelo">Modelo</label>
+                  <input class="input" id="t-modelo" name="modelo" type="text" autocomplete="off" placeholder="Ej.: León" aria-describedby="err-modelo">
+                  <p class="campo__error" id="err-modelo"></p>
+                </div>
+                <div class="campo" data-campo="version">
+                  <label for="t-version">Versión y motor <span class="campo__opcional">(opcional)</span></label>
+                  <input class="input" id="t-version" name="version" type="text" autocomplete="off" placeholder="Ej.: 1.5 TSI 130 CV FR">
+                </div>
+                <div class="campo" data-campo="anio">
+                  <label for="t-anio">Año de matriculación</label>
+                  <input class="input" id="t-anio" name="anio" type="text" inputmode="numeric" placeholder="Ej.: 2020" aria-describedby="err-anio">
+                  <p class="campo__error" id="err-anio"></p>
+                </div>
+                <div class="campo" data-campo="km">
+                  <label for="t-km">Kilómetros</label>
+                  <input class="input" id="t-km" name="km" type="text" inputmode="numeric" placeholder="Ej.: 85000" aria-describedby="err-km">
+                  <p class="campo__error" id="err-km"></p>
+                </div>
+                <div class="campo" data-campo="combustible">
+                  <label for="t-combustible">Combustible</label>
+                  <select class="input" id="t-combustible" name="combustible" aria-describedby="err-combustible">
+                    <option value="">Selecciona</option>
+                    <option value="Gasolina">Gasolina</option>
+                    <option value="Diésel">Diésel</option>
+                    <option value="Híbrido">Híbrido</option>
+                    <option value="Eléctrico">Eléctrico</option>
+                    <option value="GLP / GNC">GLP / GNC</option>
+                  </select>
+                  <p class="campo__error" id="err-combustible"></p>
+                </div>
+                <div class="campo" data-campo="cambio">
+                  <label for="t-cambio">Cambio</label>
+                  <select class="input" id="t-cambio" name="cambio" aria-describedby="err-cambio">
+                    <option value="">Selecciona</option>
+                    <option value="Manual">Manual</option>
+                    <option value="Automático">Automático</option>
+                  </select>
+                  <p class="campo__error" id="err-cambio"></p>
+                </div>
+                <div class="campo" data-campo="estado">
+                  <label for="t-estado">Estado general <span class="campo__opcional">(opcional)</span></label>
+                  <select class="input" id="t-estado" name="estado">
+                    <option value="">Selecciona</option>
+                    <option value="Excelente">Excelente</option>
+                    <option value="Bueno">Bueno</option>
+                    <option value="Con detalles">Con detalles</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="formulario__rejilla formulario__rejilla--dos">
+                <div class="campo" data-campo="nombre">
+                  <label for="t-nombre">Tu nombre</label>
+                  <input class="input" id="t-nombre" name="nombre" type="text" autocomplete="name" placeholder="Nombre y apellidos" aria-describedby="err-nombre">
+                  <p class="campo__error" id="err-nombre"></p>
+                </div>
+                <div class="campo" data-campo="telefono">
+                  <label for="t-telefono">Teléfono</label>
+                  <input class="input" id="t-telefono" name="telefono" type="tel" autocomplete="tel" placeholder="600 123 456" aria-describedby="err-telefono">
+                  <p class="campo__error" id="err-telefono"></p>
+                </div>
+              </div>
+              <div class="campo" data-campo="email">
+                <label for="t-email">Correo electrónico</label>
+                <input class="input" id="t-email" name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" aria-describedby="err-email">
+                <p class="campo__error" id="err-email"></p>
+              </div>
+              <div class="campo" data-campo="privacidad">
+                <label class="casilla" for="t-privacidad">
+                  <input id="t-privacidad" name="privacidad" type="checkbox" aria-describedby="err-privacidad">
+                  <span>He leído y acepto la <a href="legal/privacidad.html">política de privacidad</a> y el tratamiento de mis datos para realizar la tasación.</span>
+                </label>
+                <p class="campo__error" id="err-privacidad"></p>
+              </div>
+
+              <div class="formulario__pie">
+                <button class="btn btn--oro" type="submit">Solicitar tasación</button>
+                <p class="formulario__nota">Formulario de maqueta: el envío es solo en el navegador.</p>
+              </div>
+            </form>
+
+            <div class="exito" id="exito-tasacion" hidden tabindex="-1">
+              <p class="exito__marca">Solicitud registrada</p>
+              <h2>Gracias, <span id="exito-tasacion-nombre"></span></h2>
+              <p id="exito-tasacion-resumen"></p>
+              <p>Un asesor te llamará en menos de 24 horas laborables para confirmar los datos y darte una orientación de precio sin compromiso.</p>
+              <button class="btn btn--contorno" type="button" id="btn-otra-tasacion">Tasar otro coche</button>
+            </div>
+          </div>
+
+          <aside class="panel" aria-labelledby="titulo-como-funciona">
+            <p class="antetitulo" style="margin-bottom:10px">Cómo funciona</p>
+            <h2 id="titulo-como-funciona" style="font-size:1.4rem;margin-bottom:22px">Tres pasos, sin letra pequeña</h2>
+            <div class="pasos">
+              <div class="paso">
+                <span class="paso__num" aria-hidden="true">01</span>
+                <div>
+                  <h3>Cuéntanos los datos</h3>
+                  <p>Rellena el formulario con marca, modelo, año y kilómetros. Cuantos más datos, más ajustada será la tasación.</p>
+                </div>
+              </div>
+              <div class="paso">
+                <span class="paso__num" aria-hidden="true">02</span>
+                <div>
+                  <h3>Tasación sin compromiso</h3>
+                  <p>Te llamamos, revisamos el estado del coche en nuestro taller y te damos un precio cerrado en 24 horas.</p>
+                </div>
+              </div>
+              <div class="paso">
+                <span class="paso__num" aria-hidden="true">03</span>
+                <div>
+                  <h3>Cobro y trámites</h3>
+                  <p>Firmamos la compraventa, gestionamos la transferencia y te pagamos por transferencia el mismo día.</p>
+                </div>
+              </div>
+            </div>
+            <p class="bloque__titulo" style="margin-top:28px">¿Prefieres hablar con alguien?</p>
+            <p style="color:var(--text-2);font-size:.92rem">Llámanos al <a href="tel:+34910000000">910 000 000</a> o pásate por la Avenida de la Industria, 48 (Madrid).</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div class="pie__marca">
+          <img src="assets/img/logo-lockup.png" alt="Elegance Auto · Compra • Venta" width="760" height="330" loading="lazy">
+          <p>Compraventa de vehículos de ocasión seleccionados, con garantía de 12 meses y trato directo. Madrid.</p>
+        </div>
+        <div>
+          <h2>Secciones</h2>
+          <ul class="pie__lista">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="vender.html">Vende tu coche</a></li>
+            <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul class="pie__lista">
+            <li><a href="legal/aviso-legal.html">Aviso legal</a></li>
+            <li><a href="legal/privacidad.html">Política de privacidad</a></li>
+            <li><a href="legal/cookies.html">Política de cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie__base">
+        <p>© <span data-anio>2026</span> Elegance Auto · Compra • Venta</p>
+        <p class="pie__aviso"><strong>Maqueta de demostración</strong> – contenido y datos ficticios</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/logica.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
