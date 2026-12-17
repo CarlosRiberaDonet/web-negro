@@ -30,10 +30,10 @@ catálogo» se mantienen; solo cambia el texto alternativo para describir la ima
 - El apartado se llama **«Catálogo»** en la navegación (cabecera y pie de las 7 páginas),
   breadcrumbs, `<title>`, metas, H1 y documentación. Ya no se usa «Vendidos» ni «Ventas» como
   nombre de sección.
-- Inicio: bloque titulado **«Catálogo»** con subtítulo «Una muestra de los coches que ya han
-  encontrado dueño» y CTA «Ver catálogo completo (21)».
-- `catalogo.html`: H1 **«Catálogo de vehículos de ocasión»**; la entradilla explica que son coches
-  que ya encontraron dueño y que se muestran como referencia real.
+- Inicio: bloque titulado **«Catálogo»** con subtítulo «Una selección de nuestros últimos
+  vehículos, con fotos y ficha técnica de cada anuncio» y CTA «Ver catálogo completo (21)».
+- `catalogo.html`: H1 **«Catálogo de vehículos de ocasión»**; la entradilla describe el catálogo,
+  la ficha de cada anuncio y los filtros, sin hablar de coches vendidos.
 - El **distintivo «Vendido»** se mantiene en cada coche: tarjetas del catálogo y de Inicio
   (píldora carmesí con filo oro sobre la foto) y ficha (junto al título, sobre la galería y en el
   panel de precio).
@@ -54,7 +54,7 @@ panel de atención). Espaciado vertical `clamp(64px, 9vw, 116px)`; sin cambios.
   ratón, degradado sutil sobre la foto y pie separado con precio destacado.
 - Filtros laterales (marca, tipo, combustible, cambio, precio máximo con presets 2.000 / 3.500 /
   5.000 / 7.000 / 9.000 € para el rango real 1.000–8.990 €, texto), contador, orden y estado vacío
-  con dos CTA. En móvil los filtros se pliegan tras el botón «Filtrar vehículos».
+  con dos CTA. En móvil los filtros quedan visibles en el flujo, sin botón de plegado.
 - Ficha en dos columnas: galería con las **4 fotos reales** del anuncio (8 en el SEAT Ibiza) —
   imagen principal con `object-fit: contain` para no recortar fotos verticales, miniaturas en tira
   horizontal — y panel lateral sticky con distintivo, precio de venta, aviso de vendido, CTA de

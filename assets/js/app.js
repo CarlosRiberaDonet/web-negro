@@ -160,9 +160,6 @@
     var lista = $('#lista-catalogo');
     var contador = $('#contador-resultados');
     var vacio = $('#estado-vacio');
-    var btnFiltros = $('#btn-filtros');
-    var panelFiltros = $('#panel-filtros');
-    var resumenFiltros = $('#filtros-resumen');
     var ctrls = {
       marca: $('#f-marca'),
       tipo: $('#f-tipo'),
@@ -239,11 +236,6 @@
       contador.innerHTML = (n === 1 ? '1 vehículo encontrado' : n + ' vehículos encontrados') +
         '<span>' + (activos ? 'Filtros activos: ' + activos + ' · ' + D.vehiculos.length + ' vehículos en catálogo' : 'Mostrando los ' + D.vehiculos.length + ' vehículos del catálogo') + '</span>';
 
-      if (resumenFiltros) {
-        var abierto = panelFiltros && panelFiltros.classList.contains('filtros--abierto');
-        resumenFiltros.textContent = activos ? activos + (activos === 1 ? ' activo' : ' activos') + (abierto ? ' · ocultar' : ' · mostrar') : (abierto ? 'Ocultar' : 'Mostrar');
-      }
-
       var consulta = L.construirConsulta(estado);
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, '', window.location.pathname + (consulta ? '?' + consulta : ''));
@@ -277,14 +269,6 @@
         if (ctrls.texto) { ctrls.texto.focus(); }
       });
     });
-
-    if (btnFiltros && panelFiltros) {
-      btnFiltros.addEventListener('click', function () {
-        var abierto = panelFiltros.classList.toggle('filtros--abierto');
-        btnFiltros.setAttribute('aria-expanded', abierto ? 'true' : 'false');
-        pintar();
-      });
-    }
 
     sincronizarControles();
     pintar();

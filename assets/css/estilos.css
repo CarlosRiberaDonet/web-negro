@@ -791,8 +791,6 @@ textarea.input { min-height: 128px; resize: vertical; }
     max-height: calc(100vh - var(--cabecera-alto) - 36px);
     overflow-y: auto;
   }
-  .filtros__boton { display: none; }
-  .filtros__panel { display: block !important; }
 }
 .filtros {
   background: var(--surface);
@@ -800,31 +798,7 @@ textarea.input { min-height: 128px; resize: vertical; }
   border-radius: var(--radius);
   padding: 20px;
 }
-.filtros__boton {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: transparent;
-  border: 1px solid var(--gold-line);
-  color: var(--gold-bright);
-  border-radius: var(--radius-sm);
-  padding: 12px 16px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.filtros__boton span {
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: none;
-  color: var(--text-2);
-  font-size: 0.78rem;
-}
-.filtros__panel { display: none; margin-top: 18px; }
-.filtros--abierto .filtros__panel { display: block; }
+.filtros__panel { display: block; }
 .filtros__campos { display: grid; gap: 14px; }
 .filtros__titulo {
   font-size: 0.74rem;
@@ -1166,6 +1140,3 @@ textarea.input { min-height: 128px; resize: vertical; }
   .cabecera, .hero__fondo, .pie { background: #fff; color: #000; }
   .cabecera { position: static; }
 }
-
-/* Panel de filtros cuando el botón móvil lo abre (la clase se aplica al propio panel) */
-.filtros__panel.filtros--abierto { display: block; }

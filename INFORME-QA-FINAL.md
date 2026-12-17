@@ -19,7 +19,7 @@ vendidos reales** del perfil, con datos y fotos reales de cada anuncio.
   `LICENCIAS-FOTOS.md` vuelve a acreditar el hero como Pexels (Deane Bayas).
 - **«Vendidos» → «Catálogo».** Navegación y pie de las 7 páginas, breadcrumbs, `<title>`, metas,
   H1 de `catalogo.html` («Catálogo de vehículos de ocasión»), bloque de Inicio («Catálogo» con
-  subtítulo «Una muestra de los coches que ya han encontrado dueño»), estado vacío, ficha
+  subtítulo «Una selección de nuestros últimos vehículos, con fotos y ficha técnica de cada anuncio»), estado vacío, ficha
   («Otros vehículos del catálogo»), textos y docs. El distintivo **«Vendido»** se conserva en
   las 21 tarjetas, en las 6 tarjetas de Inicio y en los 3 puntos de la ficha.
 - **Catálogo de 21 coches reales.** `assets/js/datos.js` reescrito: `mv-001` (SEAT Ibiza, se
