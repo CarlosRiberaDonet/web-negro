@@ -1,6 +1,6 @@
-/* Elegance Auto · Maqueta de demostración
- * Lógica pura (sin DOM) para filtros, ordenación, cuota orientativa (lógica conservada de la v2)
- * y validaciones. Se puede ejecutar en el navegador y en Node para pruebas.
+/* Elegance Auto · versión final
+ * Lógica pura (sin DOM) para filtros, ordenación y validaciones.
+ * Se puede ejecutar en el navegador y en Node para pruebas.
  */
 (function (global) {
   'use strict';
@@ -32,65 +32,6 @@
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .trim();
-  }
-
-  /* ---------- Financiación ---------- */
-
-  var PLAZOS = [12, 24, 36, 48, 60, 72, 84];
-  var PRECIO_MAX = 60000;
-
-  function calcularCuota(datos) {
-    var precio = Number(datos.precio);
-    var entrada = Number(datos.entrada) || 0;
-    var plazoMeses = Math.round(Number(datos.plazoMeses));
-    var tinTexto = String(datos.tinAnual == null ? '' : datos.tinAnual).trim();
-    var tinAnual = tinTexto === '' ? NaN : Number(tinTexto.replace(',', '.'));
-    var errores = [];
-    var precioValido = isFinite(precio) && precio > 0 && precio <= PRECIO_MAX;
-
-    if (!isFinite(precio) || precio <= 0) { errores.push('El precio debe ser mayor que 0 €.'); }
-    else if (precio > PRECIO_MAX) { errores.push('El precio no puede superar ' + formatearEuros(PRECIO_MAX) + '.'); }
-    if (precioValido) {
-      if (!isFinite(entrada) || entrada < 0) { errores.push('La entrada no puede ser negativa.'); }
-      if (entrada >= precio) { errores.push('La entrada debe ser inferior al precio del vehículo.'); }
-    }
-    if (!isFinite(plazoMeses) || plazoMeses < 12 || plazoMeses > 84) { errores.push('El plazo debe estar entre 12 y 84 meses.'); }
-    if (tinTexto === '') { errores.push('Introduce el TIN anual.'); }
-    else if (!isFinite(tinAnual) || tinAnual < 0 || tinAnual > 25) { errores.push('El TIN debe estar entre 0 % y 25 %.'); }
-
-    if (errores.length) {
-      return {
-        valido: false,
-        errores: errores,
-        importeFinanciado: 0,
-        cuotaMensual: 0,
-        interesTotal: 0,
-        totalPagado: 0,
-        taeAproximada: 0
-      };
-    }
-
-    var importeFinanciado = precio - entrada;
-    var i = tinAnual / 100 / 12;
-    var cuota;
-    if (i === 0) {
-      cuota = importeFinanciado / plazoMeses;
-    } else {
-      cuota = importeFinanciado * i / (1 - Math.pow(1 + i, -plazoMeses));
-    }
-    var totalPagado = cuota * plazoMeses;
-    var interesTotal = totalPagado - importeFinanciado;
-    var taeAproximada = (Math.pow(1 + i, 12) - 1) * 100;
-
-    return {
-      valido: true,
-      errores: [],
-      importeFinanciado: Math.round(importeFinanciado * 100) / 100,
-      cuotaMensual: Math.round(cuota * 100) / 100,
-      interesTotal: Math.round(interesTotal * 100) / 100,
-      totalPagado: Math.round(totalPagado * 100) / 100,
-      taeAproximada: Math.round(taeAproximada * 100) / 100
-    };
   }
 
   /* ---------- Filtros y ordenación del catálogo ---------- */
@@ -267,24 +208,11 @@
     return { valido: Object.keys(errores).length === 0, errores: errores };
   }
 
-  function validarReserva(datos) {
-    var d = datos || {};
-    var errores = {};
-    if (!String(d.nombre || '').trim() || String(d.nombre).trim().length < 2) { errores.nombre = 'Escribe tu nombre.'; }
-    if (!esTelefonoValido(d.telefono)) { errores.telefono = 'Introduce un teléfono español válido de 9 cifras.'; }
-    if (!esEmailValido(d.email)) { errores.email = 'Introduce un correo electrónico válido.'; }
-    if (!d.privacidad) { errores.privacidad = 'Debes aceptar la política de privacidad para continuar.'; }
-    return { valido: Object.keys(errores).length === 0, errores: errores };
-  }
-
   global.MVLogica = {
-    PLAZOS: PLAZOS,
-    PRECIO_MAX: PRECIO_MAX,
     formatearNumero: formatearNumero,
     formatearEuros: formatearEuros,
     formatearKm: formatearKm,
     normalizar: normalizar,
-    calcularCuota: calcularCuota,
     filtrosVacios: filtrosVacios,
     filtrarVehiculos: filtrarVehiculos,
     ordenarVehiculos: ordenarVehiculos,
@@ -296,7 +224,6 @@
     esEmailValido: esEmailValido,
     esTelefonoValido: esTelefonoValido,
     validarTasacion: validarTasacion,
-    validarContacto: validarContacto,
-    validarReserva: validarReserva
+    validarContacto: validarContacto
   };
 })(typeof window !== 'undefined' ? window : globalThis);

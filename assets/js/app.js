@@ -1,4 +1,4 @@
-/* Elegance Auto · Maqueta de demostración
+/* Elegance Auto · versión final
  * Interacción: cabecera, buscador, catálogo, ficha de vehículo y validación
  * de formularios. Sin dependencias. Todo ocurre en el navegador: no se envía
  * ningún dato a ningún servidor.
@@ -20,6 +20,10 @@
     });
   }
   function euros(valor, decimales) { return L.formatearEuros(valor, decimales); }
+  function enlaceWhatsapp(texto) {
+    var base = (D.sede && D.sede.whatsappEnlace) || 'https://wa.me/34610205157';
+    return base + (texto ? '?text=' + encodeURIComponent(texto) : '');
+  }
 
   /* ------------------------------------------------------------------ *
    * Cabecera: menú móvil, sombra al hacer scroll y año del pie
@@ -70,20 +74,28 @@
   /* ------------------------------------------------------------------ *
    * Tarjeta de vehículo (inicio, catálogo y similares)
    * ------------------------------------------------------------------ */
+  function etiquetaCorta(v) {
+    if (!v.etiqueta) { return ''; }
+    return /^sin/i.test(v.etiqueta) ? v.etiqueta : 'Etiqueta ' + v.etiqueta;
+  }
+
   function fichaHTML(v) {
     var nombre = v.marca + ' ' + v.modelo;
-    var alt = nombre + ' ' + v.version + ', color ' + v.color;
+    var alt = nombre + ' ' + v.version + ' (' + v.anio + ') · foto del anuncio';
+    var portada = (v.fotos && v.fotos.length) ? v.fotos[0].archivo : v.id + '.jpg';
+    var vendido = v.estado === 'vendido';
+    var subtipo = [v.tipo, etiquetaCorta(v)].filter(Boolean).join(' · ');
     return `
       <li>
         <article class="ficha">
           <a class="ficha__enlace" href="${raiz}coche.html?id=${encodeURIComponent(v.id)}"
-             aria-label="${esc(nombre + ' ' + v.version + ', ' + euros(v.precio) + '. Ver ficha del vehículo')}">
+             aria-label="${esc(nombre + ' ' + v.version + ', ' + euros(v.precio) + (vendido ? ', vendido' : '') + '. Ver ficha del vehículo')}">
             <div class="ficha__media">
-              <img src="${raiz}assets/img/coches/${v.id}.jpg" alt="${esc(alt)}" loading="lazy" width="1120" height="700">
-              ${v.destacado ? '<span class="ficha__sello">Destacado</span>' : ''}
+              <img src="${raiz}assets/img/coches/${portada}" alt="${esc(alt)}" loading="lazy" decoding="async" width="1024" height="768">
+              ${vendido ? '<span class="ficha__estado">Vendido</span>' : (v.destacado ? '<span class="ficha__sello">Destacado</span>' : '')}
             </div>
             <div class="ficha__cuerpo">
-              <p class="ficha__tipo">${esc(v.tipo)} · Etiqueta ${esc(v.etiqueta)}</p>
+              <p class="ficha__tipo">${esc(subtipo)}</p>
               <h3 class="ficha__titulo">${esc(nombre)}<span>${esc(v.version)}</span></h3>
               <ul class="ficha__datos">
                 <li>${v.anio}</li>
@@ -107,7 +119,8 @@
   function initInicio() {
     var contenedor = $('#destacados');
     if (contenedor) {
-      var destacados = D.vehiculos.filter(function (v) { return v.destacado; })
+      var seleccion = (D.destacados && D.destacados.length) ? D.destacados : D.vehiculos;
+      var destacados = seleccion.slice()
         .sort(function (a, b) { return b.precio - a.precio; })
         .slice(0, 6);
       contenedor.innerHTML = destacados.map(fichaHTML).join('');
@@ -117,7 +130,6 @@
     if (form) {
       var selMarca = $('#b-marca');
       var selTipo = $('#b-tipo');
-      var selPrecio = $('#b-precioMax');
       L.listaMarcas(D.vehiculos).forEach(function (m) {
         selMarca.appendChild(new Option(m, m));
       });
@@ -133,7 +145,6 @@
         });
         window.location.href = raiz + 'catalogo.html' + (consulta ? '?' + consulta : '');
       });
-      if (selPrecio) { /* las opciones de precio están en el HTML */ }
     }
   }
 
@@ -226,7 +237,7 @@
       vacio.hidden = n !== 0;
 
       contador.innerHTML = (n === 1 ? '1 vehículo encontrado' : n + ' vehículos encontrados') +
-        '<span>' + (activos ? 'Filtros activos: ' + activos + ' · ' + D.vehiculos.length + ' vehículos en stock' : 'Mostrando todo el stock disponible') + '</span>';
+        '<span>' + (activos ? 'Filtros activos: ' + activos + ' · ' + D.vehiculos.length + ' vehículos en catálogo' : 'Mostrando los ' + D.vehiculos.length + ' vehículos del catálogo') + '</span>';
 
       if (resumenFiltros) {
         var abierto = panelFiltros && panelFiltros.classList.contains('filtros--abierto');
@@ -311,12 +322,12 @@
         h1Error.textContent = tituloError.textContent;
         tituloError.parentNode.replaceChild(h1Error, tituloError);
       }
-      document.title = 'Vehículo no disponible · Elegance Auto (maqueta)';
+      document.title = 'Vehículo no disponible · Elegance Auto';
       return;
     }
 
     var nombreCompleto = vehiculo.marca + ' ' + vehiculo.modelo;
-    document.title = nombreCompleto + ' ' + vehiculo.version + ' · Elegance Auto (maqueta)';
+    document.title = nombreCompleto + ' ' + vehiculo.version + ' · Elegance Auto';
 
     var miga = $('#miga-vehiculo');
     if (miga) { miga.textContent = nombreCompleto; }
@@ -326,62 +337,72 @@
       titulo.innerHTML = esc(nombreCompleto) + ' <span>' + esc(vehiculo.version) + '</span>';
     }
 
+    var esVendido = vehiculo.estado === 'vendido';
+    $$('[data-estado-vendido]').forEach(function (nodo) {
+      nodo.hidden = !esVendido;
+    });
+
     var sub = $('#coche-sub');
     if (sub) {
-      sub.innerHTML = '<span>Código ' + esc(vehiculo.id.toUpperCase()) + '</span>' +
-        '<span>' + esc(vehiculo.tipo) + '</span>' +
-        '<span>Etiqueta ambiental ' + esc(vehiculo.etiqueta) + '</span>' +
-        '<span>' + esc(vehiculo.procedencia) + '</span>';
+      sub.innerHTML = [vehiculo.tipo, etiquetaCorta(vehiculo), 'Año ' + vehiculo.anio, 'Ref. ' + vehiculo.id.toUpperCase()]
+        .filter(Boolean)
+        .map(function (texto) { return '<span>' + esc(texto) + '</span>'; })
+        .join('');
     }
 
-    /* Galería: foto principal + dos recortes de detalle de la misma foto */
-    var vistas = [
-      { sufijo: '', pie: 'Vista principal' },
-      { sufijo: '-d1', pie: 'Detalle frontal' },
-      { sufijo: '-d2', pie: 'Detalle trasero' }
-    ];
+    /* Galería: fotos reales del anuncio del vehículo */
+    var fotos = (vehiculo.fotos && vehiculo.fotos.length)
+      ? vehiculo.fotos
+      : [{ archivo: vehiculo.id + '.jpg', pie: 'Vista principal' }];
     var imgPrincipal = $('#galeria-principal');
     var piePrincipal = $('#galeria-pie');
     var miniaturas = $('#galeria-miniaturas');
 
-    function rutaVista(i) { return raiz + 'assets/img/coches/' + vehiculo.id + vistas[i].sufijo + '.jpg'; }
-    function altVista(i) { return 'Foto del ' + nombreCompleto + ' ' + vehiculo.version + ' · ' + vistas[i].pie.toLowerCase(); }
+    function rutaVista(i) { return raiz + 'assets/img/coches/' + fotos[i].archivo; }
+    function altVista(i) { return 'Foto del ' + nombreCompleto + ' ' + vehiculo.version + ' · ' + fotos[i].pie.toLowerCase(); }
 
     if (imgPrincipal && miniaturas) {
       imgPrincipal.src = rutaVista(0);
       imgPrincipal.alt = altVista(0);
-      if (piePrincipal) { piePrincipal.textContent = vistas[0].pie; }
+      if (piePrincipal) { piePrincipal.textContent = fotos[0].pie; }
 
-      miniaturas.innerHTML = vistas.map(function (vista, i) {
+      miniaturas.innerHTML = fotos.map(function (foto, i) {
         return '<li><button type="button" class="galeria__miniatura" data-indice="' + i + '" ' +
           'aria-pressed="' + (i === 0 ? 'true' : 'false') + '" ' +
-          'aria-label="Ver ' + esc(vista.pie.toLowerCase()) + '">' +
-          '<img src="' + rutaVista(i) + '" alt="" width="1120" height="700" loading="lazy"></button></li>';
+          'aria-label="Ver ' + esc(foto.pie.toLowerCase()) + '">' +
+          '<img src="' + rutaVista(i) + '" alt="" width="1024" height="768" loading="lazy"></button></li>';
       }).join('');
 
       miniaturas.addEventListener('click', function (e) {
         var boton = e.target.closest ? e.target.closest('.galeria__miniatura') : null;
         if (!boton) { return; }
         var indice = Number(boton.getAttribute('data-indice'));
-        if (!vistas[indice]) { return; }
+        if (!fotos[indice]) { return; }
         imgPrincipal.src = rutaVista(indice);
         imgPrincipal.alt = altVista(indice);
-        if (piePrincipal) { piePrincipal.textContent = vistas[indice].pie; }
+        if (piePrincipal) { piePrincipal.textContent = fotos[indice].pie; }
         $$('.galeria__miniatura', miniaturas).forEach(function (b) {
           b.setAttribute('aria-pressed', b === boton ? 'true' : 'false');
         });
       });
     }
 
-    /* Precio y CTA de contacto */
+    /* Precio y CTA de captación */
     var precioEl = $('#compra-precio');
     if (precioEl) { precioEl.textContent = euros(vehiculo.precio); }
 
+    var mensaje = esVendido
+      ? 'Hola, he visto el ' + nombreCompleto + ' ' + vehiculo.version + ' que ya habéis vendido. Busco un coche parecido, ¿me podéis ayudar?'
+      : 'Hola, me interesa el ' + nombreCompleto + ' ' + vehiculo.version +
+        ' (ref. ' + vehiculo.id.toUpperCase() + ', ' + euros(vehiculo.precio) + '). ¿Puedes darme más información?';
+    $$('[data-cta-whatsapp]').forEach(function (enlace) {
+      enlace.href = enlaceWhatsapp(mensaje);
+    });
     $$('[data-cta-contacto]').forEach(function (enlace) {
       enlace.href = raiz + 'index.html?vehiculo=' + encodeURIComponent(vehiculo.id) + '#contacto';
     });
 
-    /* Descripción y datos clave */
+    /* Descripción, datos clave, revisión y equipamiento */
     var descripcion = $('#coche-descripcion');
     if (descripcion) { descripcion.textContent = vehiculo.descripcion; }
 
@@ -392,13 +413,24 @@
         ['Kilómetros', L.formatearKm(vehiculo.km)],
         ['Combustible', vehiculo.combustible],
         ['Cambio', vehiculo.cambio],
-        ['Potencia', vehiculo.potencia + ' CV'],
-        ['Etiqueta', vehiculo.etiqueta],
-        ['Plazas', String(vehiculo.plazas)],
-        ['Color', vehiculo.color]
+        ['Potencia', vehiculo.potencia ? vehiculo.potencia + ' CV' : ''],
+        ['Etiqueta', vehiculo.etiqueta && !/^sin/i.test(vehiculo.etiqueta) ? vehiculo.etiqueta : (vehiculo.etiqueta || '')],
+        ['ITV', vehiculo.itv],
+        ['Plazas', vehiculo.plazas ? String(vehiculo.plazas) : ''],
+        ['Puertas', vehiculo.puertas ? String(vehiculo.puertas) : ''],
+        ['Versión', vehiculo.version]
       ];
-      datosClave.innerHTML = datos.map(function (d) {
-        return '<div class="dato"><dt>' + esc(d[0]) + '</dt><dd>' + esc(d[1]) + '</dd></div>';
+      datosClave.innerHTML = datos
+        .filter(function (d) { return String(d[1] || '').trim() !== ''; })
+        .map(function (d) {
+          return '<div class="dato"><dt>' + esc(d[0]) + '</dt><dd>' + esc(d[1]) + '</dd></div>';
+        }).join('');
+    }
+
+    var revision = $('#revision-lista');
+    if (revision) {
+      revision.innerHTML = (vehiculo.revision || []).map(function (item) {
+        return '<li>' + esc(item) + '</li>';
       }).join('');
     }
 
@@ -409,14 +441,23 @@
       }).join('');
     }
 
-    var garantia = $('#garantia-meses');
-    if (garantia) { garantia.textContent = String(vehiculo.garantiaMeses); }
+    var listaCompra = $('#compra-lista');
+    if (listaCompra) {
+      var puntos = [];
+      if (vehiculo.itv) { puntos.push('ITV: ' + vehiculo.itv); }
+      if (vehiculo.etiqueta && !/^sin/i.test(vehiculo.etiqueta)) { puntos.push('Etiqueta ambiental ' + vehiculo.etiqueta); }
+      puntos.push('Gestión documental y cambio de titular: ' + euros(D.sede.gestionDocumental));
+      puntos.push('Visitas concertadas · Valencia, ' + D.sede.cp);
+      listaCompra.innerHTML = puntos.map(function (p) {
+        return '<li>' + esc(p) + '</li>';
+      }).join('');
+    }
 
     $$('[data-vehiculo-nombre]').forEach(function (nodo) {
       nodo.textContent = nombreCompleto + ' ' + vehiculo.version;
     });
 
-    /* Vehículos similares */
+    /* Otros vehículos del catálogo */
     var similares = $('#lista-relacionados');
     if (similares) {
       var listaSimilares = L.vehiculosSimilares(D.vehiculos, vehiculo, 3);
@@ -488,8 +529,8 @@
       var referencia = 'TZ-' + Math.random().toString(36).slice(2, 7).toUpperCase();
       var resumen = $('#exito-tasacion-resumen');
       if (resumen) {
-        resumen.innerHTML = 'Hemos recibido la solicitud de tasación de tu <strong>' + esc(datos.marca + ' ' + datos.modelo) + '</strong> (' +
-          esc(datos.anio) + ', ' + L.formatearKm(Number(datos.km)) + '). Referencia <strong>' + esc(referencia) + '</strong>.';
+        resumen.innerHTML = 'Datos de tu <strong>' + esc(datos.marca + ' ' + datos.modelo) + '</strong> (' +
+          esc(datos.anio) + ', ' + L.formatearKm(Number(datos.km)) + ') comprobados. Referencia <strong>' + esc(referencia) + '</strong>.';
       }
       var nombre = $('#exito-tasacion-nombre');
       if (nombre) { nombre.textContent = datos.nombre; }
@@ -521,10 +562,10 @@
     if (idVehiculo) {
       var v = D.vehiculos.filter(function (x) { return x.id === idVehiculo; })[0];
       if (v) {
-        if (form.elements['motivo']) { form.elements['motivo'].value = 'Comprar un vehículo'; }
+        if (form.elements['motivo']) { form.elements['motivo'].value = 'Buscar un coche'; }
         if (form.elements['mensaje'] && !form.elements['mensaje'].value) {
-          form.elements['mensaje'].value = 'Hola, me interesa el ' + v.marca + ' ' + v.modelo + ' ' + v.version +
-            ' (ref. ' + v.id.toUpperCase() + ', ' + euros(v.precio) + '). ¿Podéis darme más información y concertar una visita?';
+          form.elements['mensaje'].value = 'Hola, he visto el ' + v.marca + ' ' + v.modelo + ' ' + v.version +
+            ' que ya está vendido. Busco un coche parecido, ¿me podéis ayudar?';
         }
       }
     }
@@ -540,8 +581,7 @@
       var resumen = $('#exito-contacto-resumen');
       if (resumen) {
         resumen.innerHTML = 'Gracias, <strong>' + esc(datos.nombre) + '</strong>. Tu consulta sobre «' + esc(datos.motivo) +
-          '» ha quedado registrada con la referencia <strong>' + esc(referencia) + '</strong>. Te responderemos en el correo ' +
-          esc(datos.email) + ' en un plazo máximo de 24 horas laborables.';
+          '» está lista, con la referencia <strong>' + esc(referencia) + '</strong>.';
       }
       form.hidden = true;
       var exito = $('#exito-contacto');

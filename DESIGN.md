@@ -1,105 +1,87 @@
-# Elegance Auto · Decisiones de diseño (v3)
+# Diseño · Elegance Auto v3 · iteración «catálogo real»
 
-## 1. Punto de partida
+## Principio
 
-La v2 (MotorVega, verde y crema, con ilustraciones SVG) se descarta: el propietario pidió una web
-**más moderna, seria y atractiva**, con el **logotipo real** del cliente, **fotos reales** de coches
-y solo **5 secciones**. La v3 conserva de la v2 la lógica (`logica.js`), los tests y las
-herramientas, pero rehace identidad, fotografía, CSS y estructura.
+Compraventa de coches de ocasión en Valencia desde 2018 con una imagen sobria y premium: negro
+carbón, plata y oro champán, tipografía Instrument Sans autoalojada y fotografías reales de los
+coches del cliente. **Sin rediseño estructural ni cambio de paleta/logo en esta iteración**: se
+restaura el banner anterior, se renombra el apartado a «Catálogo» y se amplía el catálogo a los 21
+coches vendidos reales.
 
-## 2. Identidad
+## Paleta y tipografía
 
-- **Marca:** ELEGANCE AUTO · Compra • Venta.
-- **Concepto:** catálogo de automoción premium en oscuro. Fondo carbón, mucho aire, titulares en
-  mayúsculas con tracking amplio, filetes finos oro champán y fotografía real a sangre en el hero.
-  El oro es acento (no fondo de bloques grandes); el rojo carmesí aparece solo como detalle muy
-  puntual (borde de error y guiño del emblema).
-- **Tipografía:** Instrument Sans (autoalojada, OFL) 400–700; respaldo `system-ui`, sin serif.
-  Escala fluida con `clamp()`. `text-transform: uppercase` y `letter-spacing` en h1–h4, botones,
-  antetítulos y etiquetas; párrafos en caja alta/baja para lectura cómoda.
-- **Logo:** recorte del logotipo real con PIL:
-  - `logo-emblema.png` (560×107, RGBA): silueta del cupé + detalle carmesí, fondo transparente;
-    en cabecera se combina con el wordmark en texto/CSS (`ELEGANCE AUTO` + `COMPRA • VENTA`).
-  - `favicon.png` (96×96): mismo emblema para la pestaña.
-  - `logo-lockup.png` (760×330): lockup completo del cliente para el pie sobre fondo oscuro.
-  - No se usa el JPEG con bordes ni `logos/logo-a.jpeg` (captura de móvil).
+- Fondo `#0D0E10` / `#14161A`; superficies `#181B20` / `#1F2329`; líneas `#2A2F36` / `#3B424B`.
+- Texto `#E8EAEC` / `#B4B8BC` / `#8E949A`; acento oro `#C4A87B` / `#A88A5C` / `#DCC49C`.
+- Carmesí `#D6242B` reservado a detalles: distintivo «Vendido», foco de error y punto del emblema.
+- Titulares en mayúsculas con tracking amplio; texto de apoyo en gris plata; sin serif.
+- Escala fluida con `clamp()`; `text-wrap: balance` en titulares. Sin cambios.
 
-### Paleta y contraste
+## Hero
 
-| Token | Hex | Uso |
-|---|---|---|
-| `--bg` | `#0D0E10` | Fondo base |
-| `--bg-2` | `#14161A` | Secciones alternas, menú móvil |
-| `--surface` | `#181B20` | Tarjetas y paneles |
-| `--surface-2` | `#1F2329` | Campos y elementos elevados |
-| `--line` / `--line-2` | `#2A2F36` / `#3B424B` | Bordes |
-| `--text` | `#E8EAEC` | Texto principal (≈ 15:1 sobre `--bg`) |
-| `--text-2` | `#B4B8BC` | Texto secundario (≈ 9,5:1 sobre `--bg`) |
-| `--muted` | `#8E949A` | Texto de apoyo (≈ 6,3:1 sobre `--bg`, AA) |
-| `--gold` | `#C4A87B` | Acento: antetítulos, enlaces, foco (≈ 8:1 sobre `--bg`) |
-| `--gold-strong` | `#A88A5C` | Líneas y bordes dorados |
-| `--gold-bright` | `#DCC49C` | Hover de enlaces/acentos |
-| `--crimson` | `#D6242B` | Detalle puntual y borde de error |
-| `--danger-text` | `#FFB3B3` | Texto de error sobre `--danger-bg` `#241315` |
+Se restaura la fotografía anterior a la iteración «vendidos»: `assets/img/coches/hero.jpg`
+(1600×900, 128.788 bytes, md5 `00da89c7db70c1e8c3c689389b0ec897`), la imagen Pexels del Audi RS
+negro en movimiento (autor Deane Bayas, golden hour, desenfoque de movimiento). Es el mismo
+archivo del respaldo `elegance-auto-v3.tar.gz`, sin recodificar ni recortar. El overlay
+(degradado izquierdo + inferior), el antetítulo, el titular, los CTA y el buscador «Busca en el
+catálogo» se mantienen; solo cambia el texto alternativo para describir la imagen.
 
-Los botones oro usan texto `#0D0E10` sobre `#C4A87B` (≈ 8:1). Los grises de apoyo se mantienen en
-`#8E949A` o más claros para no bajar de 4,5:1. El foco visible es un contorno oro de 2 px con
-offset (`:focus-visible`) además del halo en campos.
+## Apartado «Catálogo» y distintivo «Vendido»
 
-## 3. Estructura y navegación
+- El apartado se llama **«Catálogo»** en la navegación (cabecera y pie de las 7 páginas),
+  breadcrumbs, `<title>`, metas, H1 y documentación. Ya no se usa «Vendidos» ni «Ventas» como
+  nombre de sección.
+- Inicio: bloque titulado **«Catálogo»** con subtítulo «Una muestra de los coches que ya han
+  encontrado dueño» y CTA «Ver catálogo completo (21)».
+- `catalogo.html`: H1 **«Catálogo de vehículos de ocasión»**; la entradilla explica que son coches
+  que ya encontraron dueño y que se muestran como referencia real.
+- El **distintivo «Vendido»** se mantiene en cada coche: tarjetas del catálogo y de Inicio
+  (píldora carmesí con filo oro sobre la foto) y ficha (junto al título, sobre la galería y en el
+  panel de precio).
+- Estados vacíos con el mismo lenguaje: «Ver el catálogo completo» / «Vender mi coche» y
+  «Vehículo no disponible» en la ficha.
 
-Solo 5 secciones visibles: **Inicio, Catálogo, Vende tu coche, Sobre nosotros y Contacto**.
-Sobre nosotros y Contacto viven como secciones del index (`#sobre-nosotros`, `#contacto`);
-desde otras páginas se enlaza a `index.html#sobre-nosotros` / `index.html#contacto`.
-Cabecera sticky con emblema + wordmark, menú y CTA oro «Vende tu coche»; en móvil el CTA se oculta
-para dejar sitio al logo y al botón de menú (panel desplegable a ancho completo, cierre con Escape
-y al pulsar un enlace). Legales solo en el pie.
+## Secciones y ritmo
 
-Se eliminaron `financiacion.html` (y todo su rastro: menú, textos y llamadas), `contacto.html` y
-`sobre-nosotros.html`.
+Cinco secciones en Inicio: hero con imagen de cabecera y overlay legible, buscador en el catálogo,
+bloque «Catálogo» (6 tarjetas reales de ventas ya cerradas), «Por qué elegirnos» (4 hechos reales),
+«Sobre nosotros» con panel de datos (2018 · < 1 h · 250 € · 46009) y «Contacto» (formulario +
+panel de atención). Espaciado vertical `clamp(64px, 9vw, 116px)`; sin cambios.
 
-## 4. Componentes
+## Catálogo y ficha
 
-- **Hero:** foto `hero.jpg` 1600×900 a sangre con degradado carbón para legibilidad; antetítulo,
-  h1 en dos tonos (plata + oro), entradilla, dos CTA y tarjeta de buscador rápido (marca, tipo,
-  precio máximo) que hace GET a `catalogo.html`.
-- **Tarjeta de vehículo (`.ficha`):** foto 16:10 con `aspect-ratio`, etiqueta de tipo, marca/modelo,
-  versión, datos resumidos (año · km · combustible · cambio), precio en oro y enlace a la ficha.
-  Rejilla autoajustable (`auto-fit` + `minmax`) que colapsa a 1 columna en móvil.
-- **Ventajas:** 4 bloques numerados (01–04) con línea superior fina y texto concreto, sin fluff.
-- **Cifras:** `<dl>` de 4 cifras en rejilla 2×2 / 4 columnas.
-- **Formularios:** campos oscuros con borde `--line-2`, foco oro, errores con `aria-invalid`,
-  `aria-describedby`, resumen `role="alert"` y estado de éxito que recibe el foco. Solo cliente.
-- **Galería de ficha:** imagen principal 16:10 + 3 miniaturas (principal, detalle frontal, detalle
-  trasero) con `aria-pressed`; los recortes `-d1`/`-d2` salen de la misma foto.
-- **Buscador y filtros:** `<select>` poblados desde `datos.js`; botón «Filtrar vehículos» en móvil;
-  contador `aria-live`; estado vacío con CTA para limpiar filtros. Estado reflejado en la URL.
-- **Mapa:** SVG estático propio, sin API ni cookies de terceros.
-- **Pie:** lockup, resumen, listas de secciones y legales, aviso de maqueta.
+- Rejilla de tarjetas con `auto-fit` y mínimo de 320 px: con 21 coches, 2 columnas en escritorio
+  (la 21.ª queda sola en la última fila) y 1 en móvil. Tarjetas con borde, elevación al pasar el
+  ratón, degradado sutil sobre la foto y pie separado con precio destacado.
+- Filtros laterales (marca, tipo, combustible, cambio, precio máximo con presets 2.000 / 3.500 /
+  5.000 / 7.000 / 9.000 € para el rango real 1.000–8.990 €, texto), contador, orden y estado vacío
+  con dos CTA. En móvil los filtros se pliegan tras el botón «Filtrar vehículos».
+- Ficha en dos columnas: galería con las **4 fotos reales** del anuncio (8 en el SEAT Ibiza) —
+  imagen principal con `object-fit: contain` para no recortar fotos verticales, miniaturas en tira
+  horizontal — y panel lateral sticky con distintivo, precio de venta, aviso de vendido, CTA de
+  WhatsApp «¿Buscas un coche así? Consúltanos», teléfono, «Vender mi coche» y datos de
+  ITV/etiqueta/gestión/visitas.
+- La ficha técnica muestra solo los campos que constan en el anuncio (año, km, combustible, cambio,
+  potencia, etiqueta, ITV, plazas, puertas, versión); si un dato falta (p. ej. ITV en el Renault
+  Clio) la fila no se pinta. El Golf 25 Aniversario muestra «Sin etiqueta» tal como indica su
+  anuncio.
+- Las descripciones son resúmenes fieles de cada anuncio: sin «2 llaves», sin «coste aparte», sin
+  menciones de garantía y conservando «Gestión documental y cambio de titular: 250 €» solo en los
+  anuncios que la indican.
 
-## 5. Fotografía
+## Contenido
 
-13 fotos reales de Pexels (licencia Pexels) en `assets/img/coches/`: hero horizontal de un Audi
-negro en movimiento y 12 vehículos (deportivo azul, SUV blancos/negros, berlinas, compactos,
-Clio, Mustang…). Cada vehículo de `datos.js` se ajustó al tipo y color de su foto (Golf R gris,
-Ford Mustang negro, BMW X5 híbrido negro, etc.). Recortes 16:10 (1120×700) y 16:9 para el hero
-(1600×900); JPG progresivo calidad 78–82 con límites de peso (hero ≤ 300 KB, tarjeta ≤ 150 KB,
-detalle ≤ 120 KB). Detalles y autoría en `LICENCIAS-FOTOS.md`.
+- Titulares breves y orientados a confianza y conversión; sin auto-desprecio, sin promesas falsas
+  y sin cifras de ventas, valoraciones o reseñas.
+- Hechos disponibles: compraventa desde 2018, Valencia 46009, teléfono 610 20 51 57, atención por
+  teléfono/WhatsApp con respuesta habitual en menos de 1 hora, vehículos revisados, visitas
+  concertadas y gestión documental y cambio de titular 250 €.
+- Nada de identidad de plataforma ni de condiciones de vendedor en el copy visible, tampoco en los
+  legales.
 
-## 6. Accesibilidad y movimiento
+## Accesibilidad, foco y movimiento
 
-- Contraste AA verificado en los pares principales; foco visible; skip link; landmarks y ARIA;
-  menú móvil con `aria-expanded`/`aria-controls`, cierre con Escape y clic; formularios con
-  etiquetas, errores asociados y foco al éxito; `aria-current="page"` en la sección activa.
-- `prefers-reduced-motion: reduce` desactiva animaciones, scroll suave y transformaciones.
-- Imágenes con `width`/`height` o `aspect-ratio`; `loading="lazy"` fuera del primer pantallazo.
-- Sin desbordamiento horizontal de 320 a 1440 px; se corrigieron cabecera móvil, paneles de
-  contacto/vender y la tabla de cookies (marco con scroll horizontal propio).
-
-## 7. Decisiones técnicas
-
-- CSS único con tokens, mobile-first y media queries en 560/620/760/900/960/1020/1024 px.
-- `app.js` sin dependencias; `datos.js` y `logica.js` mantienen los nombres `MV_DATOS`/`MVLogica`
-  para no romper los tests existentes.
-- `logica.js` conserva `calcularCuota` y sus pruebas (109/109) aunque la página de financiación ya
-  no se muestre, por trazabilidad con la base v2.
+- Un `<h1>` por página, `<h2>`/`<h3>` jerárquicos, skip link, `aria-current`, `aria-expanded`,
+  `aria-live`, foco visible con contorno oro y `prefers-reduced-motion`.
+- Botones en bloque permiten salto de línea para que los CTA largos no desborden a 390 px.
+- Imágenes con `width`/`height` o `aspect-ratio`; `loading="lazy"` + `decoding="async"` en las
+  tarjetas del catálogo y en las miniaturas de la galería.

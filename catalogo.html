@@ -3,16 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catálogo de vehículos · Elegance Auto (maqueta)</title>
-  <meta name="description" content="Catálogo de vehículos de ocasión de Elegance Auto: filtra por marca, tipo, combustible, cambio y precio. Maqueta de demostración con datos ficticios.">
-  <meta name="robots" content="noindex, nofollow">
+  <title>Catálogo de vehículos de ocasión · Elegance Auto</title>
+  <meta name="description" content="Catálogo de vehículos de ocasión vendidos por Elegance Auto en Valencia: 21 coches con las fotos reales y la ficha técnica de cada anuncio. Compraventa desde 2018, gestión documental y cambio de titular: 250 €.">
   <meta name="theme-color" content="#0D0E10">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body data-raiz="">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
-  <div class="aviso-maqueta" role="note">Maqueta de demostración – contenido y datos ficticios</div>
 
   <header class="cabecera">
     <div class="contenedor cabecera__fila">
@@ -24,13 +22,13 @@
         <ul>
           <li><a href="index.html">Inicio</a></li>
           <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
-          <li><a href="vender.html">Vende tu coche</a></li>
+          <li><a href="vender.html">Vender mi coche</a></li>
           <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
           <li><a href="index.html#contacto">Contacto</a></li>
         </ul>
       </nav>
       <div class="cabecera__acciones">
-        <a class="btn btn--oro btn--pequeno cabecera__cta" href="vender.html">Vende tu coche</a>
+        <a class="btn btn--oro btn--pequeno cabecera__cta" href="vender.html">Vender mi coche</a>
         <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
           <span class="cabecera__menu-barras" aria-hidden="true"></span>
         </button>
@@ -47,12 +45,12 @@
             <li aria-current="page">Catálogo</li>
           </ol>
         </nav>
-        <h1 id="titulo-catalogo">Catálogo de vehículos</h1>
-        <p>Doce coches en stock, revisados en 150 puntos y con garantía de 12 meses. Filtra por lo que te importa y comparte la búsqueda con la URL.</p>
+        <h1 id="titulo-catalogo">Catálogo de vehículos de ocasión</h1>
+        <p>Veintiún coches que ya han encontrado dueño, ordenados como referencia real de nuestro trabajo. Cada ficha conserva las fotos y los datos del anuncio original: año, kilómetros, precio de venta, combustible, cambio, mantenimiento e ITV. Filtra por marca, tipo, combustible, cambio, precio o texto. Si buscas algo parecido o quieres vender el tuyo, consúltanos.</p>
       </div>
     </section>
 
-    <section class="catalogo" aria-label="Listado de vehículos">
+    <section class="catalogo" aria-label="Listado del catálogo de vehículos">
       <div class="contenedor" id="pagina-catalogo">
         <div class="catalogo__rejilla">
           <aside class="filtros" aria-label="Filtros del catálogo">
@@ -90,12 +88,11 @@
                   <label for="f-precio">Precio máximo</label>
                   <select class="input" id="f-precio" name="precioMax">
                     <option value="">Sin límite</option>
-                    <option value="15000">Hasta 15.000 €</option>
-                    <option value="20000">Hasta 20.000 €</option>
-                    <option value="30000">Hasta 30.000 €</option>
-                    <option value="40000">Hasta 40.000 €</option>
-                    <option value="50000">Hasta 50.000 €</option>
-                    <option value="60000">Hasta 60.000 €</option>
+                    <option value="2000">Hasta 2.000 €</option>
+                    <option value="3500">Hasta 3.500 €</option>
+                    <option value="5000">Hasta 5.000 €</option>
+                    <option value="7000">Hasta 7.000 €</option>
+                    <option value="9000">Hasta 9.000 €</option>
                   </select>
                 </div>
                 <div class="campo">
@@ -128,9 +125,12 @@
             <ul class="rejilla-fichas" id="lista-catalogo"></ul>
 
             <div class="estado-vacio" id="estado-vacio" hidden>
-              <h2>No hay vehículos con esos filtros</h2>
-              <p>Prueba a ampliar el precio máximo o a quitar algún filtro. También puedes contarnos qué buscas y lo localizamos por ti.</p>
-              <button class="btn btn--oro" type="button" data-accion="limpiar">Ver todo el stock</button>
+              <h2>No hay vehículos en el catálogo con esos filtros</h2>
+              <p>Prueba a ampliar el precio máximo o a quitar algún filtro. Si buscas un coche parecido, consúltanos y te ayudamos a encontrarlo.</p>
+              <div class="estado-vacio__acciones">
+                <button class="btn btn--oro" type="button" data-accion="limpiar">Ver el catálogo completo</button>
+                <a class="btn btn--contorno" href="vender.html">Vender mi coche</a>
+              </div>
             </div>
           </div>
         </div>
@@ -143,14 +143,14 @@
       <div class="pie__rejilla">
         <div class="pie__marca">
           <img src="assets/img/logo-lockup.png" alt="Elegance Auto · Compra • Venta" width="760" height="330" loading="lazy">
-          <p>Compraventa de vehículos de ocasión seleccionados, con garantía de 12 meses y trato directo. Madrid.</p>
+          <p>Compraventa de coches de ocasión en Valencia desde 2018. Vehículos revisados, atención rápida y gestión documental y cambio de titular: 250 €.</p>
         </div>
         <div>
           <h2>Secciones</h2>
           <ul class="pie__lista">
             <li><a href="index.html">Inicio</a></li>
             <li><a href="catalogo.html">Catálogo</a></li>
-            <li><a href="vender.html">Vende tu coche</a></li>
+            <li><a href="vender.html">Vender mi coche</a></li>
             <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
             <li><a href="index.html#contacto">Contacto</a></li>
           </ul>
@@ -165,8 +165,7 @@
         </div>
       </div>
       <div class="pie__base">
-        <p>© <span data-anio>2026</span> Elegance Auto · Compra • Venta</p>
-        <p class="pie__aviso"><strong>Maqueta de demostración</strong> – contenido y datos ficticios</p>
+        <p>© <span data-anio>2026</span> Elegance Auto · Compra • Venta · Valencia · 610 20 51 57</p>
       </div>
     </div>
   </footer>

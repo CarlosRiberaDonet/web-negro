@@ -1,137 +1,115 @@
-# Verificación · Elegance Auto v3
+# Verificación · iteración «catálogo real» (21 coches vendidos)
 
-Entorno: Linux, Node (`node --version`), Python 3.14.9, servidor local
-`python3 -m http.server 8791` en `/opt/data/workspace/compraventa-web-v3`, Chromium headless vía
-CDP (herramienta de navegador). Fecha: **16 de diciembre de 2026**.
+Fecha: 17 de diciembre de 2026. Entorno: `python3 -m http.server 8765` + navegador Chromium real
+(viewport 1440×900 y 390×844).
 
 ## 1. Pruebas de lógica y datos
 
 ```bash
-cd /opt/data/workspace/compraventa-web-v3
 node tools/probar_logica.js
 ```
 
-Salida (resumen):
+Resultado: **175 pruebas superadas · 0 fallidas**.
 
-```
-Pruebas superadas: 109 · Fallidas: 0
-```
+Cubre:
+- Datos del negocio: teléfono 610 20 51 57, enlace `tel:+34610205157`, WhatsApp, Valencia 46009,
+  desde 2018, respuesta habitual en menos de 1 hora, visitas concertadas, gestión documental
+  250 €. Sin perfil de plataforma, ventas, valoraciones ni reseñas.
+- Catálogo: **21 vehículos reales** con ids consecutivos `mv-001`…`mv-021`, todos
+  `estado: 'vendido'`, sin `llaves`, `color`, `procedencia` ni `garantiaMeses`; años 2000-2020,
+  precios 1.000-8.990 €, km 101.500-330.000; 20 con ITV y el Renault Clio (`mv-005`) sin ITV
+  porque su anuncio no la indica; etiquetas B/C/«Sin etiqueta» (Golf 25 Aniversario).
+- Fotos: **88 fotos reales** (SEAT Ibiza `mv-001` con 8; `mv-002`…`mv-021` con 4 cada uno),
+  presentes en disco, descritas, sin repetidas y **sin ninguna foto sobrante** en
+  `assets/img/coches/` (solo esas 88 + `hero.jpg`); pesos: hero ≤ 300 KB, portadas ≤ 150 KB,
+  galería ≤ 120 KB; hero con el tamaño exacto del archivo original (128.788 bytes).
+- Muescas concretas de varios anuncios: Ibiza 4.590 €/159.000 km/2007 Stylance; Getz 1.000 €/
+  173.000 km; C3 3.600 €/101.500 km Furió; Golf 2.0 TDI DSG único automático; Golf 25 Aniversario
+  2.890 € sin etiqueta; C5 Aircross 8.990 €/2018; Audi A3 Sportback 7.590 €.
+- Filtros con 21 vehículos: marca (Citroën 4, Volkswagen 5, Ford 3, BMW 2, Audi 2, SEAT 1),
+  tipo (Compacto 14, Utilitario 3, SUV/4X4 2, Coupé 1, Berlina 1), combustible (Gasolina 6,
+  Diésel 15), cambio (Manual 20, Automático 1), precio máximo (2.000 → 3, 3.500 → 10, 5.000 → 16,
+  7.000 → 19, 9.000 → 21, 900 → 0), texto (`tdi` 6, `golf` 5, `focus` 3, `c3` 2, `bmw` 2,
+  `toyota` 0, `inexistente` 0), filtros combinados y estado vacío.
+- Ordenación: precio asc (Getz → C5 Aircross), desc (C5 Aircross), año desc (2018, 2017, 2012),
+  km asc (C3 101.500), relevancia (los 6 destacados por año), sin mutar la lista original.
+- Similares (3 para el Ibiza y 3 para la Clase C, sin el propio vehículo), URL compartible,
+  validaciones de los dos formularios y ausencia de lógica de financiación/reservas.
+- Términos retirados: 0 apariciones en HTML y JS. Apartado «Catálogo»: H1 «Catálogo de vehículos
+  de ocasión», bloque «Catálogo» en Inicio, CTA «Ver catálogo completo», navegación con
+  `>Catálogo</a>` y 0 `>Vendidos<`; distintivo «Vendido» en tarjetas y ficha; «Vehículo no
+  disponible» para `?id` inexistente; `loading="lazy"` en las tarjetas; 250 € presente y 0 «coste
+  aparte».
 
-Incluye: formato español; integridad de datos y de las 36 fotos de vehículos + hero; filtros
-(4 SUV, 6 gasolina, 1 eléctrico, 2 manuales, BMW+Diésel, precio máximo, texto, estado vacío);
-ordenación; similares; URL; cálculo de cuota heredado; validaciones de tasación (10 errores con
-formulario vacío) y contacto.
-
-## 2. Enlaces, anclas e imágenes
+## 2. Verificación estática de enlaces y textos
 
 ```bash
 python3 tools/verificar_enlaces.py
 ```
 
-Salida:
+Resultado: **7 páginas · 188 enlaces/recursos relativos · 21 vehículos · 88 fotos + hero ·
+0 avisos · 0 problemas**.
+
+Comprueba enlaces y anclas, ausencia de páginas eliminadas, ausencia de enlaces externos (salvo
+`https://wa.me/34610205157`), firma del pie, `lang="es"`, scripts base, imágenes con `alt` y
+dimensiones, `label for` y controles con `name`, CSS sin `url()` rotas ni llaves desequilibradas,
+que las 88 fotos referenciadas existen y no hay sobrantes, que los ids son consecutivos, que los
+21 están vendidos, que no hay campo `llaves` ni vehículos de relleno, que el hero coincide con el
+archivo original (md5 `00da89c7db70c1e8c3c689389b0ec897` y 128.788 bytes), que el teléfono
+enlazado es el del cliente y que no aparecen términos prohibidos o retirados.
+
+## 3. Navegador real
+
+Comprobado en Inicio, Catálogo, Ficha `mv-019`, Ficha `mv-006` (sin etiqueta), Ficha `mv-005` (sin
+ITV), Ficha `mv-002`, Ficha inexistente (`?id=no-existe` y `?id=mv-099`), Vender y Aviso legal:
+
+- **Consola:** 0 errores y 0 avisos (hook en `Page.addScriptToEvaluateOnNewDocument` para `error`,
+  `unhandledrejection` y `console.error`).
+- **Red:** 0 recursos externos (`performance.getEntriesByType('resource')` solo con origen local).
+- **Imágenes:** 0 rotas (todas `complete && naturalWidth > 0` tras hacer scroll).
+- **Inicio:** hero cargado (`hero.jpg`, 1600×900), 6 tarjetas en «Catálogo» con 6 distintivos
+  «Vendido», CTA «Ver catálogo completo (21)», texto «Gestión documental y cambio de titular:
+  250 €», buscador que navega a `catalogo.html`.
+- **Catálogo:** 21 tarjetas con 21 badges «Vendido», contador «21 vehículos encontrados · Mostrando
+  los 21 vehículos del catálogo»; filtros: Volkswagen → 5, +Diésel → 3, +Automático → 1, SUV/4X4 →
+  2, ≤2.000 € → 3, ≤9.000 € → 21, texto `tdi` → 6, texto `zzzz` → 0 con estado vacío visible y CTA;
+  limpiar → 21; orden precio asc/desc/año/km/relevancia verificado (Getz primero en asc, C5
+  Aircross primero en desc y en año); URL sincronizada (`?marca=Volkswagen&combustible=Di%C3%A9sel…`).
+- **Ficha `mv-019` (Audi A3):** título «AUDI A3 · 1.6 TDI 105 CV Ambition 3p», badge «Vendido»
+  visible, 3.900 €, 4 miniaturas reales, clic en la 2.ª cambia la imagen principal a
+  `mv-019-2.jpg` y el pie a «Vista adicional 2», 10 datos de ficha técnica, 5 puntos de
+  mantenimiento, 7 de equipamiento, 3 vehículos del catálogo, CTA WhatsApp con texto
+  prerrellenado, `tel:+34610205157`, «Vender mi coche» y lista con ITV/etiqueta/250 €/visitas.
+- **Ficha `mv-006`:** etiqueta «Sin etiqueta» y «Sin etiqueta» en la ficha técnica (sin fila de
+  etiqueta en la lista lateral); **`mv-005`**: sin fila de ITV (el anuncio no la indica).
+- **Ficha inexistente:** mensaje «Vehículo no disponible», un solo `<h1>`, contenido oculto.
+- **Formularios:** Vender (10 errores con envío vacío; éxito con referencia) y Contacto de Inicio
+  (5 errores; éxito) siguen funcionando.
+- **Peso transferido (Chromium):** Inicio 1.026 KB (890 KB de imágenes), Catálogo 2.177 KB (2.043
+  KB de imágenes, 21 tarjetas), Ficha 906 KB. Las tarjetas y miniaturas llevan
+  `loading="lazy"` + `decoding="async"` (22 imágenes lazy en el catálogo).
+- **Responsive:** 390×844 y 1440×900 sin desbordamiento horizontal ni textos cortados en Inicio,
+  Catálogo y Ficha (revisión visual de capturas de página completa).
+
+## 4. Hero restaurado
 
 ```
-Páginas analizadas: 7
-Enlaces y recursos relativos comprobados: 187
-Vehículos en datos.js: 12 · fotos esperadas: 36 + hero
-Avisos: 0
-Problemas: 0
-OK: todos los enlaces, anclas, imágenes y avisos están correctos.
+archivo: assets/img/coches/hero.jpg (extraído de elegance-auto-v3.tar.gz, sin recodificar)
+tamaño:  128.788 bytes (1600 × 900, JPG progresivo, sin EXIF)
+md5:     00da89c7db70c1e8c3c689389b0ec897
+sha256:  19c735a532b860e82308360448ee45a72b46f278f0e9d80d779b7d49241ea3d8
 ```
 
-El verificador comprueba además que no existan `financiacion.html`, `contacto.html` ni
-`sobre-nosotros.html`, que no queden enlaces a ellas, ni enlaces externos, ni rastros de la marca
-anterior, y que las anclas `#sobre-nosotros` y `#contacto` existan en el índice.
+Verificado en navegador que es la imagen que pinta `.hero__fondo` en la portada
+(`complete: true`, 1600×900) y que su md5 coincide con el del respaldo.
 
-## 3. Navegador (Chromium headless vía CDP)
+## 5. Capturas de evidencia
 
-Servidor: `python3 -m http.server 8791 --bind 127.0.0.1` (caché desactivada para la prueba).
+En `capturas-qa/iteracion-catalogo-real/`:
+- `index-1440.png` · `index-390.png`
+- `catalogo-1440.png` · `catalogo-390.png`
+- `ficha-mv-019-1440.png` · `ficha-mv-019-390.png`
 
-### 3.1 Red, consola e imágenes
-
-- **0 errores de consola** (incluidos `error` y `unhandledrejection`) en las 7 páginas.
-- **0 respuestas 404 / distintas de 200** en recursos locales; **0 peticiones externas**
-  (`performance.getEntriesByType('resource')` solo devuelve URLs `http://127.0.0.1:8791`).
-- Todas las imágenes locales cargan (`naturalWidth > 0`), incluidas las `loading="lazy"` tras
-  hacer scroll; las tarjetas del catálogo y la galería de la ficha muestran las fotos JPG reales.
-
-### 3.2 Funcionalidad
-
-- **Catálogo:** 12 tarjetas con enlace `coche.html?id=mv-XXX`. Filtro marca=BMW → 4 resultados y
-  URL `?marca=BMW`; + combustible=Diésel → 1 resultado (`mv-002`) y URL
-  `?marca=BMW&combustible=Di%C3%A9sel`; orden precio-asc se añade a la URL; `?q=inexistente` → 0
-  resultados y estado vacío visible; `?tipo=SUV&precioMax=45000` → 2 resultados (`mv-008`,
-  `mv-002`) con los selectores sincronizados.
-- **Ficha:** `coche.html?id=mv-004` muestra «Volkswagen Golf R 2.0 TSI 300 CV 4Motion DSG»,
-  18.900 €, 8 datos clave, 12 puntos de equipamiento, galería de 3 vistas (al pulsar la miniatura
-  2 cambia a `mv-004-d1.jpg` y pie «Detalle frontal»), CTA
-  `index.html?vehiculo=mv-004#contacto`, 3 similares; `coche.html?id=no-existe` → estado «Vehículo
-  no disponible». Probado también `mv-011` (Ford Mustang) y `mv-012` (BMW X5).
-- **Formulario de contacto (index):** envío vacío → 3 errores (nombre, email, privacidad),
-  `aria-invalid` en 3 campos, resumen `role="alert"`, éxito oculto. Envío válido → panel de éxito
-  visible, formulario oculto, foco en `#exito-contacto`, resumen con referencia `CT-…`. Con
-  `index.html?vehiculo=mv-004#contacto` el motivo y el mensaje llegan prerrellenados.
-- **Tasación (vender):** envío vacío → 10 errores y resumen; envío válido → éxito con nombre y
-  resumen (`TZ-…`), formulario oculto.
-- **Menú móvil:** a 390 px el botón tiene `aria-expanded=false`; al pulsar pasa a `true`, el panel
-  ocupa 0–390 px sin desbordar; al pulsar «Contacto» se cierra (`aria-expanded=false`), cambia el
-  hash a `#contacto` y la sección queda alineada arriba. Ancla `index.html#contacto` a 1440 px:
-  `#contacto` top = 0.
-- **Anclas y enlaces del pie:** Inicio · Catálogo · Vende tu coche · Sobre nosotros · Contacto y
-  legales resuelven; no hay enlaces a financiación.
-
-### 3.3 Anchos y desbordamiento horizontal
-
-`document.documentElement.scrollWidth - clientWidth` en las 7 páginas:
-
-| Página | 320 | 360 | 390 | 768 | 1024 | 1440 |
-|---|---|---|---|---|---|---|
-| index.html | 0 | 0 | 0 | 0 | 0 | 0 |
-| catalogo.html | 0 | 0 | 0 | 0 | 0 | 0 |
-| coche.html?id=mv-004 | 0 | 0 | 0 | 0 | 0 | 0 |
-| vender.html | 0 | 0 | 0 | 0 | 0 | 0 |
-| legal/aviso-legal.html | 0 | 0 | 0 | 0 | 0 | 0 |
-| legal/privacidad.html | 0 | 0 | 0 | 0 | 0 | 0 |
-| legal/cookies.html | 0 | 0 | 0 | 0 | 0 | 0 |
-
-Menú móvil abierto a 390 px: 0 px de desborde. La tabla de cookies queda dentro de
-`.tabla-legal__marco` con scroll horizontal propio.
-
-Correcciones aplicadas durante la verificación: CTA de cabecera oculto de verdad bajo 560 px
-(conflicto de cascada con `.btn`), `min-width: 0` en paneles de contacto/vender, `overflow-wrap`
-en el email de contacto, `clamp` mínimo del h1 y corte de palabras en titulares, panel del menú
-móvil a ancho completo (`left/right: 0`) y tabla legal con marco desplazable.
-
-### 3.4 Capturas (6)
-
-Guardadas en `/opt/data/profiles/web/cache/scratch/capturas-v3/` (evidencia de trabajo, no forman
-parte del sitio):
-
-- `index-1440.jpg` (portada escritorio)
-- `index-390.jpg` (portada móvil)
-- `catalogo-1440.jpg`
-- `coche-1440.jpg`
-- `vender-390.jpg`
-- `contacto-1440.jpg` (index#contacto)
-
-Revisión visual rápida de `index-1440.jpg` e `index-390.jpg`: sin solapamientos, cortes ni
-desbordes; logo nítido en cabecera, hero legible con el degradado, CTA visibles y menú móvil
-correcto. No se hicieron revisiones exhaustivas (orden de velocidad del propietario).
-
-## 4. Contraste (pares principales, calculado)
-
-Fórmula WCAG 2.x sobre los tokens de `assets/css/estilos.css`:
-
-- `#E8EAEC` sobre `#0D0E10` ≈ 15,6:1 (AAA).
-- `#B4B8BC` sobre `#0D0E10` ≈ 9,7:1 (AAA).
-- `#8E949A` sobre `#0D0E10` ≈ 6,4:1 (AA).
-- `#C4A87B` sobre `#0D0E10` ≈ 8,2:1 (AAA).
-- `#0D0E10` sobre `#C4A87B` (botón oro) ≈ 8,2:1 (AAA).
-- `#FFB3B3` sobre `#241315` (error) ≈ 9,4:1 (AAA).
-
-## 5. Limitaciones de esta verificación
-
-- No se ha probado con lector de pantalla real ni auditoría axe completa.
-- Solo Chromium headless; no Safari/Firefox/Edge.
-- Los formularios son de cliente (sin backend), por diseño.
-- Las capturas son de trabajo (no se versionan en la carpeta del proyecto).
+Revisión visual: hero restaurado visible con overlay legible, bloque «Catálogo» con 6 tarjetas y
+badges «Vendido», catálogo con H1 «Catálogo de vehículos de ocasión», filtros a la izquierda y 21
+tarjetas con badge «Vendido», ficha con galería, ficha técnica, precio y CTA sin solapes ni cortes.

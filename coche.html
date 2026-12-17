@@ -3,16 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ficha de vehículo · Elegance Auto (maqueta)</title>
-  <meta name="description" content="Ficha detallada de un vehículo de ocasión de Elegance Auto: galería, precio, equipamiento, garantía y vehículos similares. Maqueta de demostración.">
-  <meta name="robots" content="noindex, nofollow">
+  <title>Ficha de vehículo · Catálogo · Elegance Auto</title>
+  <meta name="description" content="Ficha de un vehículo del catálogo de Elegance Auto en Valencia: fotos reales, precio de venta, kilometraje, mantenimiento, ITV y equipamiento. Gestión documental y cambio de titular: 250 €.">
   <meta name="theme-color" content="#0D0E10">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body data-raiz="">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
-  <div class="aviso-maqueta" role="note">Maqueta de demostración – contenido y datos ficticios</div>
 
   <header class="cabecera">
     <div class="contenedor cabecera__fila">
@@ -23,14 +21,14 @@
       <nav class="cabecera__nav" id="menu-principal" aria-label="Navegación principal">
         <ul>
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
-          <li><a href="vender.html">Vende tu coche</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="vender.html">Vender mi coche</a></li>
           <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
           <li><a href="index.html#contacto">Contacto</a></li>
         </ul>
       </nav>
       <div class="cabecera__acciones">
-        <a class="btn btn--oro btn--pequeno cabecera__cta" href="vender.html">Vende tu coche</a>
+        <a class="btn btn--oro btn--pequeno cabecera__cta" href="vender.html">Vender mi coche</a>
         <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
           <span class="cabecera__menu-barras" aria-hidden="true"></span>
         </button>
@@ -51,7 +49,10 @@
 
         <div id="coche-contenido">
           <div class="coche__cabecera">
-            <h1 id="coche-titulo">Cargando vehículo…</h1>
+            <div class="coche__titulo-fila">
+              <h1 id="coche-titulo">Cargando vehículo…</h1>
+              <span class="badge-vendido badge-vendido--cabecera" data-estado-vendido hidden>Vendido</span>
+            </div>
             <p class="coche__sub" id="coche-sub"></p>
           </div>
 
@@ -59,7 +60,8 @@
             <div>
               <figure class="galeria">
                 <div class="galeria__principal">
-                  <img id="galeria-principal" src="assets/img/coches/mv-001.jpg" alt="Foto del vehículo" width="1120" height="700">
+                  <img id="galeria-principal" src="assets/img/coches/mv-001.jpg" alt="Foto del vehículo" width="1024" height="768">
+                  <span class="badge-vendido galeria__estado" data-estado-vendido hidden>Vendido</span>
                   <figcaption class="galeria__pie" id="galeria-pie">Vista principal</figcaption>
                 </div>
                 <ul class="galeria__miniaturas" id="galeria-miniaturas" aria-label="Vistas del vehículo"></ul>
@@ -71,55 +73,49 @@
               </div>
 
               <div class="bloque">
-                <p class="bloque__titulo">Datos clave</p>
+                <p class="bloque__titulo">Ficha técnica</p>
                 <dl class="datos-clave" id="datos-clave"></dl>
+              </div>
+
+              <div class="bloque">
+                <p class="bloque__titulo">Estado y mantenimiento</p>
+                <ul class="equipamiento" id="revision-lista"></ul>
+                <p class="formulario__nota" style="margin-top:14px">Nos ocupamos de la gestión documental y del cambio de titular: 250 €, un importe que te indicamos con claridad antes de cerrar.</p>
               </div>
 
               <div class="bloque">
                 <p class="bloque__titulo">Equipamiento</p>
                 <ul class="equipamiento" id="equipamiento"></ul>
               </div>
-
-              <div class="bloque">
-                <div class="garantia-caja">
-                  <div>
-                    <p class="bloque__titulo" style="margin-bottom:8px">Garantía</p>
-                    <strong><span id="garantia-meses">12</span> meses de garantía incluidos</strong>
-                    <p>Cobertura mecánica completa, 21 días de prueba y transferencia gestionada sin coste adicional. Revisión de 150 puntos entregada por escrito.</p>
-                  </div>
-                  <a class="btn btn--contorno btn--pequeno" href="index.html#contacto">Consultar condiciones</a>
-                </div>
-              </div>
             </div>
 
             <aside class="compra" aria-label="Precio y contacto">
-              <p class="compra__precio-etiqueta">Precio cerrado</p>
+              <span class="badge-vendido badge-vendido--compra" data-estado-vendido hidden>Vendido</span>
+              <p class="compra__precio-etiqueta">Precio de venta</p>
               <p class="compra__precio" id="compra-precio">—</p>
-              <p class="compra__nota">IVA incluido. Sin comisiones ocultas. Financiación a medida disponible en tienda.</p>
+              <p class="compra__nota">Este vehículo ya está vendido. Si buscas un coche parecido, consúltanos y te ayudamos a encontrarlo.</p>
               <div class="compra__acciones">
-                <a class="btn btn--oro btn--bloque" href="index.html?vehiculo=mv-001#contacto" data-cta-contacto>Solicitar información</a>
-                <a class="btn btn--contorno btn--bloque" href="tel:+34910000000">Llamar 910 000 000</a>
+                <a class="btn btn--oro btn--bloque" href="https://wa.me/34610205157" target="_blank" rel="noopener" data-cta-whatsapp>¿Buscas un coche así? Consúltanos</a>
+                <a class="btn btn--contorno btn--bloque" href="tel:+34610205157">Llamar 610 20 51 57</a>
+                <a class="btn btn--fantasma btn--bloque" href="vender.html">Vender mi coche</a>
               </div>
-              <ul class="compra__lista">
-                <li>Garantía de 12 meses incluida</li>
-                <li>21 días de prueba y devolución</li>
-                <li>Transferencia y gestión incluidas</li>
-                <li>Historial DGT y facturas a la vista</li>
-              </ul>
+              <p class="compra__nota" style="margin-top:2px"><a href="index.html#contacto" data-cta-contacto>O escríbenos por el formulario de contacto</a></p>
+              <ul class="compra__lista" id="compra-lista"></ul>
+              <p class="compra__nota">Visitas concertadas por teléfono o WhatsApp. Valencia, 46009.</p>
             </aside>
           </div>
 
           <div class="bloque" aria-labelledby="titulo-similares">
-            <p class="antetitulo">También te puede interesar</p>
-            <h2 id="titulo-similares" class="bloque__titulo" style="font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:.05em">Vehículos similares</h2>
+            <p class="antetitulo">Más del catálogo</p>
+            <h2 id="titulo-similares" class="bloque__titulo" style="font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:.05em">Otros vehículos del catálogo</h2>
             <ul class="rejilla-fichas" id="lista-relacionados"></ul>
           </div>
         </div>
 
         <div class="estado-vacio" id="coche-no-encontrado" hidden>
           <h2 id="titulo-no-encontrado">Vehículo no disponible</h2>
-          <p>El vehículo que buscas no está en nuestro stock o el enlace ya no es válido. Echa un vistazo al catálogo completo.</p>
-          <a class="btn btn--oro" href="catalogo.html">Ver catálogo</a>
+          <p>El enlace no es válido o el vehículo no forma parte de nuestro catálogo. Consulta el catálogo completo o consúltanos y te ayudamos a encontrar un coche parecido.</p>
+          <a class="btn btn--oro" href="catalogo.html">Ver el catálogo</a>
         </div>
       </div>
     </section>
@@ -130,14 +126,14 @@
       <div class="pie__rejilla">
         <div class="pie__marca">
           <img src="assets/img/logo-lockup.png" alt="Elegance Auto · Compra • Venta" width="760" height="330" loading="lazy">
-          <p>Compraventa de vehículos de ocasión seleccionados, con garantía de 12 meses y trato directo. Madrid.</p>
+          <p>Compraventa de coches de ocasión en Valencia desde 2018. Vehículos revisados, atención rápida y gestión documental y cambio de titular: 250 €.</p>
         </div>
         <div>
           <h2>Secciones</h2>
           <ul class="pie__lista">
             <li><a href="index.html">Inicio</a></li>
             <li><a href="catalogo.html">Catálogo</a></li>
-            <li><a href="vender.html">Vende tu coche</a></li>
+            <li><a href="vender.html">Vender mi coche</a></li>
             <li><a href="index.html#sobre-nosotros">Sobre nosotros</a></li>
             <li><a href="index.html#contacto">Contacto</a></li>
           </ul>
@@ -152,8 +148,7 @@
         </div>
       </div>
       <div class="pie__base">
-        <p>© <span data-anio>2026</span> Elegance Auto · Compra • Venta</p>
-        <p class="pie__aviso"><strong>Maqueta de demostración</strong> – contenido y datos ficticios</p>
+        <p>© <span data-anio>2026</span> Elegance Auto · Compra • Venta · Valencia · 610 20 51 57</p>
       </div>
     </div>
   </footer>
