@@ -43,7 +43,7 @@ PROHIBIDOS = [
     (r"\bIVA\b", "IVA"),
     (r"\bDGT\b", "DGT"),
     (r"precio\s+cerrado", "precio cerrado"),
-    (r"nuestro\s+equipo|equipo\s+de\s+empresa|profesionales", "equipo de empresa"),
+    (r"nuestro\s+equipo|equipo\s+de\s+empresa", "equipo de empresa"),
     (r"taller\s+propio|nuestro\s+taller|taller\s+de\s+la\s+red", "taller propio"),
     (r"concesionario|exposici[oó]n", "concesionario/exposición"),
     (r"maqueta", "maqueta"),

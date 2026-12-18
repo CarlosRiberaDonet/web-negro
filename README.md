@@ -13,7 +13,7 @@ cliente y fotos locales de sus coches.
 > (los 20 anuncios de coche de la pestaña de valoraciones del perfil más el SEAT Ibiza), cada uno con **datos reales** (año, km, precio, combustible, cambio, potencia,
 > plazas, puertas, etiqueta, ITV, descripción, mantenimiento y equipamiento) y **4 fotos reales**
 > de su anuncio (8 en el Ibiza): 88 fotos en total, 0 de stock. El SEAT Ibiza está **disponible** (distintivo verde «Disponible») y los otros 20 **vendidos** (distintivo rojo «Vendido»).
-> 4) Inicio añade la sección **«Lo que dicen nuestros clientes»**: slider de 10 opiniones reales (máximo 4 tarjetas visibles y flechas anterior/siguiente) con puntuación 5/5, comentario y nombre del cliente tal como aparece en su perfil, sin mención a plataformas. Los filtros eliminaron su botón de plegado y están siempre visibles.
+> 4) Inicio añade la sección **«Lo que dicen nuestros clientes»**: slider con las **28 reseñas de ventas** del perfil (máximo 4 tarjetas visibles y flechas anterior/siguiente) con puntuación 5/5, comentario y nombre del cliente tal como aparece en su perfil, sin mención a plataformas. Los filtros eliminaron su botón de plegado y están siempre visibles.
 
 ## Cómo abrirla
 

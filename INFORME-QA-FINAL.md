@@ -108,7 +108,7 @@ vendidos reales** del perfil, con datos y fotos reales de cada anuncio.
 |---|---|
 | Vehículos en catálogo | 21 reales (`mv-001` … `mv-021`) |
 | Estado | 20 vendidos con badge rojo «Vendido» y `mv-001` (SEAT Ibiza) disponible con badge verde «Disponible» |
-| Opiniones en Inicio | Sección «Lo que dicen nuestros clientes» (slider de 4 máximo) con 10 opiniones reales (5/5, nombre de cliente y comentario; sin nombrar plataformas) |
+| Opiniones en Inicio | Sección «Lo que dicen nuestros clientes» (slider de 4 máximo) con las 28 reseñas de ventas del perfil (5/5, nombre de cliente y comentario; sin nombrar plataformas; cuentas eliminadas como «Cliente») |
 | Filtros del catálogo | Siempre visibles en escritorio y móvil; sin botón `filtros__boton` |
 | Fotos de vehículos | 88 reales (8 del Ibiza + 20 × 4) + 1 hero (Pexels, restaurado) |
 | Fotos de stock en catálogo | 0 |

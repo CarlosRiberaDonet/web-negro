@@ -32,8 +32,9 @@ catálogo» se mantienen; solo cambia el texto alternativo para describir la ima
   nombre de sección.
 - Inicio incorpora la sección **«Lo que dicen nuestros clientes»** entre «Por qué elegirnos» y
   «Sobre nosotros»: slider con un máximo de 4 tarjetas visibles (4 en escritorio, 2 en tablet,
-  1 en móvil) y flechas anterior/siguiente; 10 tarjetas con 5 estrellas + «5/5»,
-  comentario real y nombre del cliente como aparece en su perfil, sin nombrar plataformas.
+  1 en móvil) y flechas anterior/siguiente; 28 tarjetas (todas las reseñas de ventas del perfil)
+  con 5 estrellas + «5/5», comentario real y nombre del cliente como aparece en su perfil, sin
+  nombrar plataformas; las cuentas eliminadas se muestran como «Cliente».
 - Inicio: bloque titulado **«Catálogo»** con subtítulo «Una selección de nuestros últimos
   vehículos, con fotos y ficha técnica de cada anuncio» y CTA «Ver catálogo completo (21)».
   El vehículo disponible se muestra primero en la selección.
