@@ -5,16 +5,15 @@ red en ejecución) para **Elegance Auto · Compra • Venta**, compraventa de co
 **Valencia (46009)**. Tema oscuro carbón/plata con oro champán como acento, logotipo real del
 cliente y fotos locales de sus coches.
 
-> **Nota de esta iteración (iteración «catálogo real»).** Tres cambios pedidos por el propietario:
+> **Nota de esta iteración (catálogo real, disponible y opiniones).** Tres cambios pedidos por el propietario:
 > 1) se **restaura el hero anterior** (fotografía Pexels del Audi RS negro en movimiento, autor
 > Deane Bayas, `assets/img/coches/hero.jpg`, 128.788 bytes, md5 `00da89c7db70c1e8c3c689389b0ec897`,
 > archivo idéntico al del respaldo `elegance-auto-v3.tar.gz`); 2) el apartado que se llamaba
-> «Vendidos» pasa a llamarse **«Catálogo»** en navegación, títulos, H1, breadcrumbs, metas y docs,
-> manteniendo el **distintivo «Vendido»** en cada coche; 3) el catálogo muestra **21 coches reales
-> vendidos** (los 20 anuncios de coche de la pestaña de valoraciones del perfil más el SEAT Ibiza
-> que ya estaba), cada uno con **datos reales** (año, km, precio, combustible, cambio, potencia,
+> «Vendidos» pasa a llamarse **«Catálogo»** en navegación, títulos, H1, breadcrumbs, metas y docs; 3) el catálogo muestra **21 coches reales**
+> (los 20 anuncios de coche de la pestaña de valoraciones del perfil más el SEAT Ibiza), cada uno con **datos reales** (año, km, precio, combustible, cambio, potencia,
 > plazas, puertas, etiqueta, ITV, descripción, mantenimiento y equipamiento) y **4 fotos reales**
-> de su anuncio (8 en el Ibiza): 88 fotos en total, 0 de stock.
+> de su anuncio (8 en el Ibiza): 88 fotos en total, 0 de stock. El SEAT Ibiza está **disponible** (distintivo verde «Disponible») y los otros 20 **vendidos** (distintivo rojo «Vendido»).
+> 4) Inicio añade la sección **«Lo que dicen nuestros clientes»**: slider de 10 opiniones reales (máximo 4 tarjetas visibles y flechas anterior/siguiente) con puntuación 5/5, comentario y nombre del cliente tal como aparece en su perfil, sin mención a plataformas. Los filtros eliminaron su botón de plegado y están siempre visibles.
 
 ## Cómo abrirla
 
@@ -27,12 +26,12 @@ python3 -m http.server 8791
 Debe servirse por HTTP (no hace falta build). No carga fuentes, scripts, imágenes ni mapas de
 terceros: funciona sin conexión externa.
 
-## Estructura (5 secciones)
+## Estructura (6 secciones)
 
 | Página | Contenido |
 |---|---|
 | `index.html` | **Inicio.** Cabecera sticky con emblema + wordmark, menú (Inicio · **Catálogo** · Vender mi coche · Sobre nosotros · Contacto) y CTA «Vender mi coche». Hero con la imagen de cabecera restaurada y overlay legible, antetítulo «Compraventa de coches de ocasión · Valencia · Desde 2018», titular «Coches de ocasión revisados, compraventa profesional», entrada con trayectoria, revisión, gestión documental (250 €) y respuesta en menos de 1 hora, y buscador rápido («Busca en el catálogo»: marca/tipo/precio) que envía a `catalogo.html`. Bloque **«Catálogo»** con subtítulo «Una selección de nuestros últimos vehículos, con fotos y ficha técnica de cada anuncio», 6 tarjetas de coches vendidos reales con distintivo «Vendido» y CTA «Ver catálogo completo (21)». «Por qué elegirnos» con 4 hechos reales: compraventa desde 2018 · respuesta en menos de 1 hora · vehículos revisados · gestión documental y cambio de titular 250 €. `#sobre-nosotros` con trayectoria desde 2018 y panel de datos (2018 · < 1 h · 250 € · 46009). `#contacto` con formulario validado en cliente, teléfono, WhatsApp, Valencia 46009, visitas concertadas y panel «Atención y servicio». |
-| `catalogo.html` | **Catálogo** (H1 «Catálogo de vehículos de ocasión»). Los 21 vehículos reales (`mv-001` … `mv-021`), todos `estado: 'vendido'` y con distintivo «Vendido», foto real e info del anuncio. Filtros funcionales (marca, tipo, combustible, cambio, precio máximo con presets 2.000 / 3.500 / 5.000 / 7.000 / 9.000 € y texto) y orden (relevancia, precio, año, km). Contador, estado vacío con CTA y filtros guardados en la URL (`?marca=Volkswagen&orden=precio-asc`). Cada tarjeta enlaza a `coche.html?id=mv-XXX`. |
+| `catalogo.html` | **Catálogo** (H1 «Catálogo de vehículos de ocasión»). Los 21 vehículos reales (`mv-001` … `mv-021`), 20 con `estado: 'vendido'` y distintivo rojo «Vendido», y `mv-001` (SEAT Ibiza) con `estado: 'disponible'` y distintivo verde «Disponible», foto real e info del anuncio. Filtros funcionales (marca, tipo, combustible, cambio, precio máximo con presets 2.000 / 3.500 / 5.000 / 7.000 / 9.000 € y texto) y orden (relevancia, precio, año, km). Contador, estado vacío con CTA y filtros guardados en la URL (`?marca=Volkswagen&orden=precio-asc`). Cada tarjeta enlaza a `coche.html?id=mv-XXX`. |
 | `coche.html` | **Ficha (`?id=`).** Distintivo «Vendido» en cabecera, galería y panel de precio; galería con las 4 fotos reales del anuncio (8 en `mv-001`); descripción, ficha técnica (año, km, combustible, cambio, potencia, etiqueta, ITV, plazas, puertas, versión — solo los campos que constan en el anuncio), estado y mantenimiento, equipamiento; precio de venta; CTA «¿Buscas un coche así? Consúltanos» (WhatsApp con texto prerrellenado), «Llamar 610 20 51 57», «Vender mi coche» y enlace al formulario; lista con ITV, etiqueta, gestión documental 250 € y visitas concertadas; «Otros vehículos del catálogo». Si el `id` no existe muestra «Vehículo no disponible». |
 | `vender.html` | **Vender mi coche.** Titular «Vende tu coche con valoración profesional»: valoración sin compromiso, compra directa y gestión documental y cambio de titular (250 €); formulario validado en cliente (10 campos obligatorios), estado de éxito, proceso en tres pasos y contacto por teléfono/WhatsApp. |
 | `legal/aviso-legal.html`, `legal/privacidad.html`, `legal/cookies.html` | **Legales.** Textos sobrios de una compraventa de vehículos de ocasión en Valencia desde 2018 (sin financiación, garantías, concesionario ni equipo); contacto por teléfono o formulario, sin correo inventado. La política de cookies explica que no se instala ninguna cookie. |
@@ -61,11 +60,11 @@ Pie común con logo lockup, secciones, enlaces legales y firma
 - `assets/js/datos.js` (`window.MV_DATOS`): `sede` (teléfono, WhatsApp, Valencia 46009, desde
   2018, respuesta habitual en menos de 1 hora, visitas concertadas, gestión documental 250 €),
   `vehiculos` (**21**) y `destacados` (los 6 marcados `destacado` que se muestran en Inicio).
-  - `estado: 'vendido'` en los 21; ids consecutivos `mv-001` … `mv-021`.
+  - `estado: 'vendido'` en 20 vehículos y `estado: 'disponible'` en `mv-001` (SEAT Ibiza); ids consecutivos `mv-001` … `mv-021`.
   - Campos por vehículo: `id, marca, modelo, version, tipo, anio, km, precio, combustible, cambio,
     potencia, plazas, puertas, etiqueta, itv, estado, destacado, fotos[], descripcion,
     revision[], equipamiento[]`. **No existe `llaves`, `color`, `procedencia` ni
-    `garantiaMeses`** ni reseñas: solo lo que consta en cada anuncio (el Renault Clio `mv-005` no
+    `garantiaMeses`** ni reseñas en los datos: las opiniones son texto estático en Inicio. Solo se incluye lo que consta en cada anuncio (el Renault Clio `mv-005` no
     indica ITV y su campo `itv` va vacío; el Golf 25 Aniversario `mv-006` va con
     `etiqueta: 'Sin etiqueta'`).
   - Reparto por marca: Audi 2 · BMW 2 · Citroën 4 · Ford 3 · Hyundai 1 · Jeep 1 · Mercedes-Benz 1
@@ -89,7 +88,7 @@ python3 tools/verificar_enlaces.py # enlaces, anclas, imágenes, hero (md5), tex
 ```
 
 `tools/probar_logica.js` comprueba los datos reales del negocio, que hay 21 vehículos con ids
-consecutivos y todos vendidos, que las 88 fotos existen y solo están las esperadas + hero, los
+consecutivos, 20 vendidos y 1 disponible, que las 88 fotos existen y solo están las esperadas + hero, los
 pesos máximos, la coherencia de cada ficha (descripción, mantenimiento, equipamiento), las
 muescas concretas de varios anuncios (Getz 1.000 €, C3 3.600 €, Golf DSG automático, C5 Aircross
 8.990 €, Golf 25 Aniversario sin etiqueta…), filtros y orden con los 21, similares, URL,

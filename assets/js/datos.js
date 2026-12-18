@@ -1,5 +1,5 @@
-/* Elegance Auto · catálogo de vehículos vendidos
- * Datos del negocio y de los 21 vehículos reales vendidos (anuncios públicos del cliente).
+/* Elegance Auto · catálogo de vehículos reales
+ * 20 vehículos vendidos y 1 disponible, con las fotos de sus anuncios originales.
  * Sin dependencias. Expone window.MV_DATOS.
  */
 (function (global) {
@@ -20,7 +20,7 @@ var SEDE = {
     gestionDocumental: 250
   };
 
-  /* Catálogo: 21 coches reales, todos vendidos, con las fotos de sus anuncios originales.
+  /* Catálogo: 21 coches reales (20 vendidos y 1 disponible), con las fotos de sus anuncios originales.
    * Se muestran como referencia real del tipo de vehículo con el que trabaja la compraventa.
    * Los datos proceden de cada anuncio (año, km, precio, combustible, cambio, potencia,
    * plazas, puertas, etiqueta, ITV, descripción, mantenimiento y equipamiento).
@@ -42,7 +42,7 @@ var SEDE = {
       puertas: 5,
       etiqueta: 'B',
       itv: 'diciembre de 2027',
-      estado: 'vendido',
+      estado: 'disponible',
       destacado: true,
       fotos: [
         { archivo: 'mv-001.jpg', pie: 'Vista lateral' },

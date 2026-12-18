@@ -89,10 +89,10 @@
       <li>
         <article class="ficha">
           <a class="ficha__enlace" href="${raiz}coche.html?id=${encodeURIComponent(v.id)}"
-             aria-label="${esc(nombre + ' ' + v.version + ', ' + euros(v.precio) + (vendido ? ', vendido' : '') + '. Ver ficha del vehículo')}">
+             aria-label="${esc(nombre + ' ' + v.version + ', ' + euros(v.precio) + (vendido ? ', vendido' : ', disponible') + '. Ver ficha del vehículo')}">
             <div class="ficha__media">
               <img src="${raiz}assets/img/coches/${portada}" alt="${esc(alt)}" loading="lazy" decoding="async" width="1024" height="768">
-              ${vendido ? '<span class="ficha__estado">Vendido</span>' : (v.destacado ? '<span class="ficha__sello">Destacado</span>' : '')}
+              ${vendido ? '<span class="ficha__estado ficha__estado--vendido">Vendido</span>' : '<span class="ficha__estado ficha__estado--disponible">Disponible</span>'}
             </div>
             <div class="ficha__cuerpo">
               <p class="ficha__tipo">${esc(subtipo)}</p>
@@ -121,7 +121,12 @@
     if (contenedor) {
       var seleccion = (D.destacados && D.destacados.length) ? D.destacados : D.vehiculos;
       var destacados = seleccion.slice()
-        .sort(function (a, b) { return b.precio - a.precio; })
+        .sort(function (a, b) {
+          var ea = a.estado === 'vendido' ? 1 : 0;
+          var eb = b.estado === 'vendido' ? 1 : 0;
+          if (ea !== eb) { return ea - eb; }
+          return b.precio - a.precio;
+        })
         .slice(0, 6);
       contenedor.innerHTML = destacados.map(fichaHTML).join('');
     }
@@ -322,9 +327,17 @@
     }
 
     var esVendido = vehiculo.estado === 'vendido';
-    $$('[data-estado-vendido]').forEach(function (nodo) {
-      nodo.hidden = !esVendido;
+    $$('[data-badge-estado]').forEach(function (nodo) {
+      nodo.textContent = esVendido ? 'Vendido' : 'Disponible';
+      nodo.classList.toggle('badge-vendido--disponible', !esVendido);
+      nodo.hidden = false;
     });
+    var notaCompra = $('#compra-nota');
+    if (notaCompra) {
+      notaCompra.textContent = esVendido
+        ? 'Este vehículo ya está vendido. Si buscas un coche parecido, consúltanos y te ayudamos a encontrarlo.'
+        : 'Vehículo disponible. Puedes verlo con visita concertada en Valencia (46009); te atendemos por teléfono o WhatsApp.';
+    }
 
     var sub = $('#coche-sub');
     if (sub) {
@@ -379,8 +392,10 @@
       ? 'Hola, he visto el ' + nombreCompleto + ' ' + vehiculo.version + ' que ya habéis vendido. Busco un coche parecido, ¿me podéis ayudar?'
       : 'Hola, me interesa el ' + nombreCompleto + ' ' + vehiculo.version +
         ' (ref. ' + vehiculo.id.toUpperCase() + ', ' + euros(vehiculo.precio) + '). ¿Puedes darme más información?';
+    var textoCta = esVendido ? '¿Buscas un coche así? Consúltanos' : 'Solicitar información';
     $$('[data-cta-whatsapp]').forEach(function (enlace) {
       enlace.href = enlaceWhatsapp(mensaje);
+      enlace.textContent = textoCta;
     });
     $$('[data-cta-contacto]').forEach(function (enlace) {
       enlace.href = raiz + 'index.html?vehiculo=' + encodeURIComponent(vehiculo.id) + '#contacto';
@@ -549,7 +564,9 @@
         if (form.elements['motivo']) { form.elements['motivo'].value = 'Buscar un coche'; }
         if (form.elements['mensaje'] && !form.elements['mensaje'].value) {
           form.elements['mensaje'].value = 'Hola, he visto el ' + v.marca + ' ' + v.modelo + ' ' + v.version +
-            ' que ya está vendido. Busco un coche parecido, ¿me podéis ayudar?';
+            (v.estado === 'vendido'
+              ? ' que ya está vendido. Busco un coche parecido, ¿me podéis ayudar?'
+              : ' que está disponible. ¿Puedes darme más información?');
         }
       }
     }
@@ -585,10 +602,57 @@
     }
   }
 
+  /* ------------------------------------------------------------------ *
+   * Opiniones de clientes: slider de 4 tarjetas con flechas
+   * ------------------------------------------------------------------ */
+  function initResenas() {
+    var ventana = $('#resenas-ventana');
+    if (!ventana) { return; }
+    var prev = $('#resenas-prev');
+    var next = $('#resenas-next');
+    var items = $$('.resenas > li', ventana);
+
+    function paso() {
+      if (!items.length) { return ventana.clientWidth; }
+      var r1 = items[0].getBoundingClientRect();
+      var r2 = items[1] ? items[1].getBoundingClientRect() : null;
+      var gap = r2 ? (r2.left - r1.right) : 0;
+      return r1.width + gap;
+    }
+    function visibles() {
+      if (!items.length) { return 1; }
+      var p = paso();
+      var ancho = items[0].getBoundingClientRect().width;
+      return Math.max(1, Math.round((ventana.clientWidth + (p - ancho)) / p));
+    }
+    function actualizar() {
+      var p = paso();
+      var n = items.length;
+      var inicio = Math.min(n, Math.round(ventana.scrollLeft / p) + 1);
+      var fin = Math.min(n, inicio + Math.min(visibles(), n) - 1);
+      if (prev) { prev.disabled = ventana.scrollLeft <= 2; }
+      if (next) { next.disabled = ventana.scrollLeft + ventana.clientWidth >= ventana.scrollWidth - 2; }
+    }
+    function mover(dir) {
+      ventana.scrollBy({ left: dir * ventana.clientWidth, behavior: 'smooth' });
+    }
+
+    if (prev) { prev.addEventListener('click', function () { mover(-1); }); }
+    if (next) { next.addEventListener('click', function () { mover(1); }); }
+    var temporizador = null;
+    ventana.addEventListener('scroll', function () {
+      window.clearTimeout(temporizador);
+      temporizador = window.setTimeout(actualizar, 80);
+    });
+    window.addEventListener('resize', actualizar);
+    actualizar();
+  }
+
   /* ------------------------------------------------------------------ */
   function iniciar() {
     initGlobal();
     initInicio();
+    initResenas();
     initCatalogo();
     initCoche();
     initTasacion();

@@ -51,7 +51,6 @@ PROHIBIDOS = [
     (r"Madrid|28021|910\s*000\s*000|hola@eleganceauto", "datos de Madrid"),
     (r"24\s*horas", "promesa de 24 horas"),
     (r"150\s*puntos", "revisión de 150 puntos"),
-    (r"rese[ñn]a", "reseñas"),
     (r"12\s*meses", "12 meses"),
     (r"devoluci[oó]n", "devolución"),
     (r"comisiones", "comisiones"),
@@ -76,7 +75,6 @@ PROHIBIDOS = [
 RETIRADOS = [
     ("37" + r"\s+ventas", "cifra de ventas retirada"),
     ("100" + r"\s+valoraciones", "cifra de valoraciones retirada"),
-    ("5" + r"\s*/\s*5", "valoración retirada"),
     ("53" + "7", "cifra de tres dígitos retirada"),
     ("2" + r"\s+llaves", "término de equipamiento retirado"),
     ("dos" + r"\s+llaves", "término de equipamiento retirado"),
@@ -244,6 +242,7 @@ def main():
     ids = re.findall(r"id:\s*'(mv-\d{3})'", datos_txt)
     fotos = re.findall(r"archivo:\s*'([^']+\.jpg)'", datos_txt)
     estados_vendidos = len(re.findall(r"estado:\s*'vendido'", datos_txt))
+    estados_disponibles = len(re.findall(r"estado:\s*'disponible'", datos_txt))
     for foto in fotos:
         img = os.path.join(RAIZ, "assets", "img", "coches", foto)
         if not os.path.isfile(img):
@@ -255,8 +254,11 @@ def main():
         problemas.append(f"datos.js: los ids no son consecutivos mv-001…mv-{VEHICULOS_ESPERADOS:03d}")
     if len(fotos) != FOTOS_ESPERADAS:
         problemas.append(f"datos.js: se esperaban {FOTOS_ESPERADAS} fotos reales y hay {len(fotos)}")
-    if estados_vendidos != VEHICULOS_ESPERADOS:
-        problemas.append(f"datos.js: los {VEHICULOS_ESPERADOS} vehículos deben tener estado vendido (hay {estados_vendidos})")
+    if estados_vendidos != VEHICULOS_ESPERADOS - 1 or estados_disponibles != 1:
+        problemas.append(
+            f"datos.js: se esperaban {VEHICULOS_ESPERADOS - 1} vehículos vendidos y 1 disponible "
+            f"(hay {estados_vendidos} vendidos y {estados_disponibles} disponibles)"
+        )
     if len(set(fotos)) != len(fotos):
         problemas.append("datos.js: hay fotos repetidas entre vehículos")
     if re.search(r"\bllaves\s*:", datos_txt):

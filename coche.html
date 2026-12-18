@@ -51,7 +51,7 @@
           <div class="coche__cabecera">
             <div class="coche__titulo-fila">
               <h1 id="coche-titulo">Cargando vehículo…</h1>
-              <span class="badge-vendido badge-vendido--cabecera" data-estado-vendido hidden>Vendido</span>
+              <span class="badge-vendido badge-vendido--cabecera" data-badge-estado hidden>Vendido</span>
             </div>
             <p class="coche__sub" id="coche-sub"></p>
           </div>
@@ -61,7 +61,7 @@
               <figure class="galeria">
                 <div class="galeria__principal">
                   <img id="galeria-principal" src="assets/img/coches/mv-001.jpg" alt="Foto del vehículo" width="1024" height="768">
-                  <span class="badge-vendido galeria__estado" data-estado-vendido hidden>Vendido</span>
+                  <span class="badge-vendido galeria__estado" data-badge-estado hidden>Vendido</span>
                   <figcaption class="galeria__pie" id="galeria-pie">Vista principal</figcaption>
                 </div>
                 <ul class="galeria__miniaturas" id="galeria-miniaturas" aria-label="Vistas del vehículo"></ul>
@@ -90,10 +90,10 @@
             </div>
 
             <aside class="compra" aria-label="Precio y contacto">
-              <span class="badge-vendido badge-vendido--compra" data-estado-vendido hidden>Vendido</span>
+              <span class="badge-vendido badge-vendido--compra" data-badge-estado hidden>Vendido</span>
               <p class="compra__precio-etiqueta">Precio de venta</p>
               <p class="compra__precio" id="compra-precio">—</p>
-              <p class="compra__nota">Este vehículo ya está vendido. Si buscas un coche parecido, consúltanos y te ayudamos a encontrarlo.</p>
+              <p class="compra__nota" id="compra-nota">Este vehículo ya está vendido. Si buscas un coche parecido, consúltanos y te ayudamos a encontrarlo.</p>
               <div class="compra__acciones">
                 <a class="btn btn--oro btn--bloque" href="https://wa.me/34610205157" target="_blank" rel="noopener" data-cta-whatsapp>¿Buscas un coche así? Consúltanos</a>
                 <a class="btn btn--contorno btn--bloque" href="tel:+34610205157">Llamar 610 20 51 57</a>

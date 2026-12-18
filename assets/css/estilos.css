@@ -494,7 +494,116 @@ button { cursor: pointer; }
   left: 14px;
   z-index: 2;
 }
+.badge-vendido.badge-vendido--disponible,
+.ficha__estado.ficha__estado--disponible {
+  background: linear-gradient(135deg, #165B36 0%, #2E9E5B 100%);
+  border-color: rgba(190, 240, 205, 0.7);
+  color: #F2FFF6;
+}
+.badge-vendido.badge-vendido--disponible::before,
+.ficha__estado.ficha__estado--disponible::before {
+  background: #DDFFE8;
+  box-shadow: 0 0 0 2px rgba(190, 240, 205, 0.3);
+}
 .ficha__cuerpo { display: flex; flex-direction: column; gap: 11px; padding: 22px 22px 22px; flex: 1; }
+
+/* Opiniones de clientes: slider de 4 tarjetas máximo con flechas */
+.resenas-slider { position: relative; }
+.resenas-slider__ventana {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+}
+.resenas-slider__ventana::-webkit-scrollbar { display: none; }
+.resenas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 54px) / 4);
+  gap: 18px;
+}
+.resenas > li { display: flex; scroll-snap-align: start; }
+.resenas-slider__controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+.resenas-slider__boton {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--gold-line);
+  background: var(--surface);
+  color: var(--gold-bright);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.resenas-slider__boton:hover:not(:disabled) {
+  border-color: var(--gold-bright);
+  background: var(--gold);
+  color: #111214;
+}
+.resenas-slider__boton:disabled { opacity: 0.35; cursor: default; }
+.resenas-slider__boton:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+@media (max-width: 1020px) {
+  .resenas { grid-auto-columns: calc((100% - 18px) / 2); }
+}
+@media (max-width: 640px) {
+  .resenas { grid-auto-columns: 86%; }
+}
+.resena {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.resena__estrellas {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--gold-bright);
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+}
+.resena__estrellas span {
+  color: var(--text-2);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.resena__texto {
+  margin: 0;
+  flex: 1;
+  color: var(--text-2);
+  font-size: 0.93rem;
+  line-height: 1.68;
+}
+.resena__cliente {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--gold);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
 .ficha__tipo {
   margin: 0;
   color: var(--gold);

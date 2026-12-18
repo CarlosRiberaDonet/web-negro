@@ -30,13 +30,19 @@ catálogo» se mantienen; solo cambia el texto alternativo para describir la ima
 - El apartado se llama **«Catálogo»** en la navegación (cabecera y pie de las 7 páginas),
   breadcrumbs, `<title>`, metas, H1 y documentación. Ya no se usa «Vendidos» ni «Ventas» como
   nombre de sección.
+- Inicio incorpora la sección **«Lo que dicen nuestros clientes»** entre «Por qué elegirnos» y
+  «Sobre nosotros»: slider con un máximo de 4 tarjetas visibles (4 en escritorio, 2 en tablet,
+  1 en móvil) y flechas anterior/siguiente; 10 tarjetas con 5 estrellas + «5/5»,
+  comentario real y nombre del cliente como aparece en su perfil, sin nombrar plataformas.
 - Inicio: bloque titulado **«Catálogo»** con subtítulo «Una selección de nuestros últimos
   vehículos, con fotos y ficha técnica de cada anuncio» y CTA «Ver catálogo completo (21)».
+  El vehículo disponible se muestra primero en la selección.
 - `catalogo.html`: H1 **«Catálogo de vehículos de ocasión»**; la entradilla describe el catálogo,
   la ficha de cada anuncio y los filtros, sin hablar de coches vendidos.
-- El **distintivo «Vendido»** se mantiene en cada coche: tarjetas del catálogo y de Inicio
+- El **distintivo «Vendido»** (rojo carmesí) se mantiene en cada coche vendido: tarjetas del catálogo y de Inicio
   (píldora carmesí con filo oro sobre la foto) y ficha (junto al título, sobre la galería y en el
-  panel de precio).
+  panel de precio). El SEAT Ibiza, único vehículo **disponible**, usa el distintivo verde
+  **«Disponible»** en los mismos puntos, con CTA «Solicitar información» y nota de visita concertada.
 - Estados vacíos con el mismo lenguaje: «Ver el catálogo completo» / «Vender mi coche» y
   «Vehículo no disponible» en la ficha.
 

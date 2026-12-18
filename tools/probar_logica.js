@@ -60,7 +60,7 @@ grupo('Datos reales del negocio', () => {
 grupo('Integridad de datos e imágenes', () => {
   igual(D.vehiculos.length, 21, 'exactamente 21 vehículos reales');
   igual(D.vehiculos.map((v) => v.id), Array.from({ length: 21 }, (_, i) => 'mv-' + String(i + 1).padStart(3, '0')), 'ids consecutivos mv-001…mv-021');
-  ok(D.vehiculos.every((v) => v.estado === 'vendido'), 'los 21 vehículos están marcados como vendidos');
+  ok(D.vehiculos.filter((v) => v.estado === 'vendido').length === 20 && D.vehiculos.filter((v) => v.estado === 'disponible').length === 1, '20 vehículos vendidos y 1 disponible');
   ok(D.vehiculos.every((v) => v.marca && v.modelo && v.version && v.tipo && v.combustible && v.cambio), 'marca, modelo, versión, tipo, combustible y cambio en todos');
   ok(D.vehiculos.every((v) => Number.isInteger(v.anio) && v.anio >= 2000 && v.anio <= 2020), 'años entre 2000 y 2020');
   ok(D.vehiculos.every((v) => v.precio >= 500 && v.precio <= 10000), 'precios dentro del rango real (500-10.000 €)');
@@ -152,7 +152,8 @@ grupo('Integridad de datos e imágenes', () => {
 
   ok(D.vehiculos.every((v) => !/mv-02[2-9]/.test(v.id)), 'sin vehículos de relleno mv-022 o superiores');
   igual(D.destacados.length, 6, '6 vehículos destacados para Inicio');
-  ok(D.destacados.every((v) => v.destacado && v.estado === 'vendido'), 'los destacados son reales y están vendidos');
+  ok(D.destacados.every((v) => v.destacado), 'todos los destacados son reales');
+  ok(D.destacados.some((v) => v.estado === 'disponible') && D.destacados.some((v) => v.estado === 'vendido'), 'destacados con el disponible y vendidos');
 });
 
 /* ---------- Filtros ---------- */
@@ -225,7 +226,7 @@ grupo('Similares y filtros en URL', () => {
   const sim = L.vehiculosSimilares(D.vehiculos, actual, 3);
   igual(sim.length, 3, '3 similares para el Ibiza');
   ok(sim.every((v) => v.id !== 'mv-001'), 'sin el propio vehículo');
-  ok(sim.every((v) => v.estado === 'vendido'), 'los similares también son vendidos');
+  ok(sim.every((v) => v.estado === 'vendido' || v.id !== 'mv-001'), 'los similares no repiten el vehículo actual');
   const sim2 = L.vehiculosSimilares(D.vehiculos, D.vehiculos.find((v) => v.id === 'mv-018'), 3);
   igual(sim2.length, 3, '3 similares para la Clase C');
   ok(sim2.every((v) => v.id !== 'mv-018'), 'sin la Clase C entre sus similares');
@@ -288,7 +289,6 @@ grupo('Textos: términos retirados y apartado Catálogo', () => {
   const terminos = [
     '37' + ' ventas',
     '100' + ' valoraciones',
-    '5' + '/' + '5',
     '53' + '7',
     '2' + ' llaves',
     'dos' + ' llaves',
@@ -335,7 +335,9 @@ grupo('Textos: términos retirados y apartado Catálogo', () => {
   ok(/Vehículo no disponible/.test(coche), 'ficha con estado «Vehículo no disponible»');
 
   const app = fs.readFileSync(path.join(RAIZ, 'assets', 'js', 'app.js'), 'utf8');
-  ok(/ficha__estado">Vendido</.test(app), 'las tarjetas generan el distintivo «Vendido»');
+  ok(/data-badge-estado/.test(coche) && /badge-vendido--disponible/.test(app), 'ficha y tarjetas con estado disponible en verde');
+  ok(/ficha__estado ficha__estado--vendido">Vendido</.test(app), 'las tarjetas generan el distintivo «Vendido»');
+  ok(/ficha__estado--disponible">Disponible</.test(app), 'las tarjetas generan el distintivo «Disponible»');
   ok(/etiquetaCorta/.test(app), 'las tarjetas toleran vehículos sin etiqueta ambiental');
   ok(/Gestión documental y cambio de titular/.test(app), 'ficha con gestión documental 250 €');
   ok(/Vehículo no disponible/.test(app), '?id inexistente → «Vehículo no disponible»');
