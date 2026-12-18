@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de financiación · MotorVega (maqueta)</title>
+  <meta name="description" content="Maqueta de demostración: simulador de cuota de financiación con entrada, plazo y TIN orientativo.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14181C">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-raiz="">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="aviso-maqueta" role="note">Maqueta de demostración – contenido y datos ficticios</div>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="cabecera__logo" href="index.html" aria-label="MotorVega · Inicio">
+        <img class="cabecera__marca" src="assets/img/logo-motorvega.svg" alt="" width="34" height="34">
+        <span class="cabecera__nombre">MotorVega<small>Ocasión certificada</small></span>
+      </a>
+      <nav class="cabecera__nav" id="menu-principal" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="financiacion.html" aria-current="page">Financiación</a></li>
+          <li><a href="vender.html">Vende tu coche</a></li>
+          <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="cabecera__acciones">
+        <a class="cabecera__telefono" href="tel:+34910000000">
+          <span class="tel-num"><small>Llámanos</small>910 000 000</span>
+        </a>
+        <a class="btn btn--primario btn--pequeno" href="vender.html">Tasar mi coche</a>
+        <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+          <span class="cabecera__menu-barras" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="pagina-cabecera" aria-labelledby="titulo-financiacion">
+      <div class="contenedor">
+        <ol class="migas">
+          <li><a href="index.html">Inicio</a></li>
+          <li aria-current="page">Financiación</li>
+        </ol>
+        <h1 id="titulo-financiacion">Financiación a medida, con las cuentas claras.</h1>
+        <p>Elige una unidad del catálogo o escribe un precio, ajusta la entrada y el plazo y comprueba tu cuota mensual estimada. Sin registro y sin compromiso.</p>
+      </div>
+    </section>
+
+    <section class="financiacion-pagina" id="pagina-financiacion" aria-label="Simulador de cuota">
+      <div class="contenedor">
+        <div class="calculadora">
+          <div class="calc-panel">
+            <div class="calc-campo">
+              <div class="calc-campo__fila">
+                <label for="calc-vehiculo">Coche del catálogo <span class="opcional">(opcional)</span></label>
+              </div>
+              <select class="input" id="calc-vehiculo"></select>
+              <p class="calc-campo__ayuda">Al elegir una unidad se carga su precio. Si lo cambias después, la simulación pasa a ser manual.</p>
+            </div>
+
+            <div class="calc-campo">
+              <div class="calc-campo__fila">
+                <label for="calc-precio">Precio del vehículo (€)</label>
+              </div>
+              <div class="calc-campo__controles">
+                <input id="calc-precio-rango" type="range" min="3000" max="60000" step="100" value="16900" aria-label="Precio del vehículo, deslizador">
+                <input class="input" id="calc-precio" type="number" inputmode="decimal" min="3000" max="60000" step="100" value="16900">
+              </div>
+              <p class="calc-campo__ayuda">Precio cerrado con IVA, transferencia y garantía incluidas.</p>
+            </div>
+
+            <div class="calc-campo">
+              <div class="calc-campo__fila">
+                <label for="calc-entrada">Entrada (€)</label>
+              </div>
+              <div class="calc-campo__controles">
+                <input id="calc-entrada-rango" type="range" min="0" max="16800" step="50" value="3380" aria-label="Entrada inicial, deslizador">
+                <input class="input" id="calc-entrada" type="number" inputmode="decimal" min="0" step="50" value="3380">
+              </div>
+              <div class="atajos" role="group" aria-label="Porcentaje de entrada">
+                <button type="button" class="atajo" data-porcentaje="10" aria-pressed="false" aria-label="Entrada del 10 por ciento">10 %</button>
+                <button type="button" class="atajo" data-porcentaje="20" aria-pressed="true" aria-label="Entrada del 20 por ciento">20 %</button>
+                <button type="button" class="atajo" data-porcentaje="30" aria-pressed="false" aria-label="Entrada del 30 por ciento">30 %</button>
+              </div>
+              <p class="calc-campo__ayuda">Cuanto mayor sea la entrada, menor será la cuota y el total de intereses.</p>
+            </div>
+
+            <fieldset class="calc-campo">
+              <legend class="calc-legend">Plazo (meses)</legend>
+              <div class="segmentos" id="calc-plazos" role="radiogroup" aria-label="Plazo en meses"></div>
+            </fieldset>
+
+            <div class="calc-campo">
+              <div class="calc-campo__fila">
+                <label for="calc-tin">TIN anual (%)</label>
+              </div>
+              <div class="calc-campo__controles">
+                <input id="calc-tin-rango" type="range" min="0" max="15" step="0.05" value="7.95" aria-label="TIN anual, deslizador">
+                <input class="input" id="calc-tin" type="number" inputmode="decimal" min="0" max="25" step="0.05" value="7.95">
+              </div>
+              <p class="calc-campo__ayuda">El 7,95 % es el tipo orientativo de la maqueta. El TIN definitivo lo confirma la entidad financiera según tu perfil.</p>
+            </div>
+          </div>
+
+          <div class="calc-resultado" id="calc-resultado" aria-live="polite">
+            <span class="calc-resultado__etiqueta">Cuota mensual estimada</span>
+            <p class="calc-resultado__cuota"><strong id="res-cuota">273,81</strong><span>€ / mes</span></p>
+            <p class="calc-resultado__sub">Cuota constante · sin comisión de apertura</p>
+            <p class="calc-resultado__error" id="res-error" role="alert"></p>
+            <dl>
+              <div><dt>Importe financiado</dt><dd id="res-importe">—</dd></div>
+              <div><dt>Entrada</dt><dd id="res-entrada">—</dd></div>
+              <div><dt>Plazo</dt><dd id="res-plazo">60 meses</dd></div>
+              <div><dt>TIN anual</dt><dd id="res-tin">7,95 %</dd></div>
+              <div><dt>TAE aproximada</dt><dd id="res-tae">—</dd></div>
+              <div><dt>Intereses totales</dt><dd id="res-intereses">—</dd></div>
+              <div><dt>Total a devolver (financiación)</dt><dd id="res-total">—</dd></div>
+            </dl>
+            <p class="calc-resultado__letra">El total a devolver es la suma de las cuotas de la financiación (importe financiado más intereses); no incluye la entrada. Simulación orientativa no vinculante, calculada por el sistema de cuota constante (francés). No incluye seguros opcionales ni productos vinculados. La TAE se estima a partir del TIN, sin comisiones. La financiación está sujeta a estudio y aprobación por la entidad.</p>
+          </div>
+        </div>
+
+        <div class="financiacion-notas">
+          <div>
+            <h2>Sin comisión de apertura</h2>
+            <p>No cobramos por abrir el estudio ni por tramitar la financiación. Si decides cancelar antes de firmar, no tienes ningún coste.</p>
+          </div>
+          <div>
+            <h2>Amortiza cuando quieras</h2>
+            <p>Puedes adelantar cuotas o liquidar la deuda en cualquier momento, sin penalización. Te preparamos el cuadro de amortización antes de firmar.</p>
+          </div>
+          <div>
+            <h2>Documentación habitual</h2>
+            <ul>
+              <li>DNI o NIE en vigor.</li>
+              <li>Últimas tres nóminas o justificante de ingresos.</li>
+              <li>Vida laboral o última declaración de la renta.</li>
+              <li>Un recibo bancario domiciliado.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="seccion__pie seccion__pie--inicio">
+          <a class="enlace-flecha" href="contacto.html">Habla con un asesor <span class="flecha" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div class="pie__marca-col">
+          <p class="pie__marca">MotorVega<span>Ocasión certificada</span></p>
+          <p class="pie__descripcion">Compraventa de vehículos de ocasión con garantía de 12 meses, 21 días de prueba y precio cerrado. Empresa ficticia creada para esta maqueta.</p>
+          <div class="pie__contacto">
+            <a href="tel:+34910000000">910 000 000</a>
+            <a href="mailto:hola@motorvega.example">hola@motorvega.example</a>
+            <span>Avenida de la Industria, 48 · 28021 Madrid</span>
+          </div>
+        </div>
+        <div class="pie__col">
+          <h2>Catálogo</h2>
+          <ul>
+            <li><a href="catalogo.html">Todos los vehículos</a></li>
+            <li><a href="catalogo.html?tipo=Compacto">Compactos</a></li>
+            <li><a href="catalogo.html?tipo=SUV">SUV</a></li>
+            <li><a href="catalogo.html?tipo=Familiar">Familiares</a></li>
+            <li><a href="catalogo.html?combustible=Híbrido">Híbridos</a></li>
+            <li><a href="catalogo.html?combustible=Eléctrico">Eléctricos</a></li>
+          </ul>
+        </div>
+        <div class="pie__col">
+          <h2>Servicios</h2>
+          <ul>
+            <li><a href="vender.html">Vende tu coche</a></li>
+            <li><a href="financiacion.html">Financiación a medida</a></li>
+            <li><a href="index.html#garantias">Garantía y devolución</a></li>
+            <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+            <li><a href="contacto.html">Contacto y ubicación</a></li>
+          </ul>
+        </div>
+        <div class="pie__col">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="legal/aviso-legal.html">Aviso legal</a></li>
+            <li><a href="legal/privacidad.html">Política de privacidad</a></li>
+            <li><a href="legal/cookies.html">Política de cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie__base">
+        <span>© <span data-anio>2026</span> MotorVega Automoción, S. L. (empresa ficticia) · CIF B-00000000</span>
+        <span class="pie__aviso">Maqueta de demostración – contenido y datos ficticios</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/logica.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

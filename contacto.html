@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto y ubicación · MotorVega (maqueta)</title>
+  <meta name="description" content="Maqueta de demostración: formulario de contacto validado, datos ficticios, horario y mapa estático.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14181C">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-raiz="">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="aviso-maqueta" role="note">Maqueta de demostración – contenido y datos ficticios</div>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="cabecera__logo" href="index.html" aria-label="MotorVega · Inicio">
+        <img class="cabecera__marca" src="assets/img/logo-motorvega.svg" alt="" width="34" height="34">
+        <span class="cabecera__nombre">MotorVega<small>Ocasión certificada</small></span>
+      </a>
+      <nav class="cabecera__nav" id="menu-principal" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="financiacion.html">Financiación</a></li>
+          <li><a href="vender.html">Vende tu coche</a></li>
+          <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="cabecera__acciones">
+        <a class="cabecera__telefono" href="tel:+34910000000">
+          <span class="tel-num"><small>Llámanos</small>910 000 000</span>
+        </a>
+        <a class="btn btn--primario btn--pequeno" href="vender.html">Tasar mi coche</a>
+        <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+          <span class="cabecera__menu-barras" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="pagina-cabecera" aria-labelledby="titulo-contacto">
+      <div class="contenedor">
+        <ol class="migas">
+          <li><a href="index.html">Inicio</a></li>
+          <li aria-current="page">Contacto</li>
+        </ol>
+        <h1 id="titulo-contacto">Hablemos de tu próximo coche.</h1>
+        <p>Escríbenos, llámanos o pásate por la exposición. Te atendemos sin prisa y sin compromiso.</p>
+      </div>
+    </section>
+
+    <section class="pagina-formulario" aria-label="Formulario de contacto y datos de la tienda">
+      <div class="contenedor">
+        <div class="contacto-rejilla">
+          <div class="panel-formulario">
+            <form class="formulario" id="form-contacto" novalidate>
+              <p class="resumen-errores" role="alert" aria-live="assertive"></p>
+              <div class="formulario__rejilla">
+                <div class="campo" data-campo>
+                  <label for="c-nombre">Nombre y apellidos</label>
+                  <input class="input" id="c-nombre" name="nombre" type="text" autocomplete="name" aria-describedby="err-nombre" required>
+                  <p class="campo__error" id="err-nombre"></p>
+                </div>
+                <div class="campo" data-campo>
+                  <label for="c-email">Correo electrónico</label>
+                  <input class="input" id="c-email" name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" aria-describedby="err-email" required>
+                  <p class="campo__error" id="err-email"></p>
+                </div>
+                <div class="campo" data-campo>
+                  <label for="c-telefono">Teléfono <span class="opcional">(opcional)</span></label>
+                  <input class="input" id="c-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000" aria-describedby="err-telefono c-telefono-ayuda">
+                  <p class="campo__ayuda" id="c-telefono-ayuda">Déjanoslo si prefieres que te llamemos.</p>
+                  <p class="campo__error" id="err-telefono"></p>
+                </div>
+                <div class="campo" data-campo>
+                  <label for="c-motivo">Motivo de la consulta</label>
+                  <select class="input" id="c-motivo" name="motivo" aria-describedby="err-motivo" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Comprar un vehículo">Comprar un vehículo</option>
+                    <option value="Vender mi coche">Vender mi coche</option>
+                    <option value="Financiación">Financiación</option>
+                    <option value="Postventa o garantía">Postventa o garantía</option>
+                    <option value="Otro asunto">Otro asunto</option>
+                  </select>
+                  <p class="campo__error" id="err-motivo"></p>
+                </div>
+                <div class="campo campo--ancho" data-campo>
+                  <label for="c-mensaje">Mensaje</label>
+                  <textarea class="input" id="c-mensaje" name="mensaje" rows="6" placeholder="Cuéntanos qué buscas o en qué podemos ayudarte." aria-describedby="err-mensaje" required></textarea>
+                  <p class="campo__error" id="err-mensaje"></p>
+                </div>
+                <div class="campo campo--ancho" data-campo>
+                  <span class="casilla">
+                    <input type="checkbox" id="c-privacidad" name="privacidad" aria-describedby="err-privacidad">
+                    <label for="c-privacidad">He leído y acepto la <a href="legal/privacidad.html">política de privacidad</a> y el tratamiento de mis datos para responder a esta consulta.</label>
+                  </span>
+                  <p class="campo__error" id="err-privacidad"></p>
+                </div>
+              </div>
+              <button class="btn btn--primario" type="submit">Enviar mensaje</button>
+              <p class="nota-maqueta-form">Maqueta de demostración: el formulario valida los campos en tu navegador, pero no envía ningún dato a ningún servidor. No introduzcas datos personales reales.</p>
+            </form>
+
+            <section class="exito" id="exito-contacto" tabindex="-1" role="status" hidden>
+              <h3>Mensaje registrado (simulación de maqueta)</h3>
+              <p id="exito-contacto-resumen"></p>
+              <ul>
+                <li>Te responderemos en horario comercial, en un máximo de 24 horas laborables.</li>
+                <li>Si tu consulta es urgente, llámanos al 910 000 000.</li>
+                <li>No se ha enviado ningún dato: esta es una demostración.</li>
+              </ul>
+              <button class="btn btn--contorno" type="button" id="btn-otro-mensaje">Escribir otro mensaje</button>
+            </section>
+          </div>
+
+          <aside class="contacto-info" aria-label="Datos de contacto y horario">
+            <div class="panel-lateral__bloque">
+              <h2>Datos de contacto</h2>
+              <ul class="datos-lista">
+                <li>
+                  <strong>Dirección</strong>
+                  Avenida de la Industria, 48<br>
+                  Polígono Los Olivos · 28021 Madrid
+                </li>
+                <li><strong>Teléfono</strong><a href="tel:+34910000000">910 000 000</a></li>
+                <li><strong>Correo electrónico</strong><a href="mailto:hola@motorvega.example">hola@motorvega.example</a></li>
+              </ul>
+            </div>
+            <div class="panel-lateral__bloque">
+              <h2>Horario de atención</h2>
+              <table class="tabla-horario">
+                <caption class="solo-visual">Horario de la tienda y el taller</caption>
+                <tbody>
+                  <tr><th scope="row">Lunes a viernes</th><td>9:30 – 13:30<br>16:00 – 19:30</td></tr>
+                  <tr><th scope="row">Sábados</th><td>10:00 – 14:00</td></tr>
+                  <tr><th scope="row">Domingos y festivos</th><td>Cerrado</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel-lateral__bloque">
+              <h2>Cómo llegar</h2>
+              <p>Estamos en el Polígono Los Olivos, junto a la salida 18 de la M-40, con aparcamiento gratuito para clientes en la misma puerta.</p>
+              <p class="campo__ayuda">Dirección, horario y mapa son ficticios y sirven únicamente como ejemplo para esta maqueta.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="mapa-seccion">
+          <figure class="mapa-marco" id="mapa">
+            <img src="assets/img/mapa.svg" alt="Mapa ilustrado de la ubicación ficticia de MotorVega en el Polígono Los Olivos de Madrid" width="800" height="520" loading="lazy">
+            <figcaption>Mapa de referencia ficticio · Placeholder estático, sin proveedor de mapas ni claves de API</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div class="pie__marca-col">
+          <p class="pie__marca">MotorVega<span>Ocasión certificada</span></p>
+          <p class="pie__descripcion">Compraventa de vehículos de ocasión con garantía de 12 meses, 21 días de prueba y precio cerrado. Empresa ficticia creada para esta maqueta.</p>
+          <div class="pie__contacto">
+            <a href="tel:+34910000000">910 000 000</a>
+            <a href="mailto:hola@motorvega.example">hola@motorvega.example</a>
+            <span>Avenida de la Industria, 48 · 28021 Madrid</span>
+          </div>
+        </div>
+        <div class="pie__col">
+          <h2>Catálogo</h2>
+          <ul>
+            <li><a href="catalogo.html">Todos los vehículos</a></li>
+            <li><a href="catalogo.html?tipo=Compacto">Compactos</a></li>
+            <li><a href="catalogo.html?tipo=SUV">SUV</a></li>
+            <li><a href="catalogo.html?tipo=Familiar">Familiares</a></li>
+            <li><a href="catalogo.html?combustible=Híbrido">Híbridos</a></li>
+            <li><a href="catalogo.html?combustible=Eléctrico">Eléctricos</a></li>
+          </ul>
+        </div>
+        <div class="pie__col">
+          <h2>Servicios</h2>
+          <ul>
+            <li><a href="vender.html">Vende tu coche</a></li>
+            <li><a href="financiacion.html">Financiación a medida</a></li>
+            <li><a href="index.html#garantias">Garantía y devolución</a></li>
+            <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+            <li><a href="contacto.html">Contacto y ubicación</a></li>
+          </ul>
+        </div>
+        <div class="pie__col">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="legal/aviso-legal.html">Aviso legal</a></li>
+            <li><a href="legal/privacidad.html">Política de privacidad</a></li>
+            <li><a href="legal/cookies.html">Política de cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie__base">
+        <span>© <span data-anio>2026</span> MotorVega Automoción, S. L. (empresa ficticia) · CIF B-00000000</span>
+        <span class="pie__aviso">Maqueta de demostración – contenido y datos ficticios</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/datos.js"></script>
+  <script src="assets/js/logica.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
